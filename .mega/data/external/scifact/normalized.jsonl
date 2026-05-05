@@ -1,0 +1,5 @@
+{"input": "Basophils counteract disease development in patients with systemic lupus erythematosus (SLE).", "expected_output": ["12670680"], "metadata": {"source": "BEIR/SciFact", "difficulty": "unknown", "query_id": "171"}}
+{"input": "Ly6C hi monocytes have a lower inflammatory capacity compared to their Ly6C lo counterparts.", "expected_output": ["7521113"], "metadata": {"source": "BEIR/SciFact", "difficulty": "unknown", "query_id": "727"}}
+{"input": "The amount of publicly available DNA data doubles every 10 years.", "expected_output": ["30655442"], "metadata": {"source": "BEIR/SciFact", "difficulty": "unknown", "query_id": "1191"}}
+{"input": "Varenicline monotherapy is more effective after 12 weeks of treatment compared to combination nicotine replacement therapies with varenicline or bupropion.", "expected_output": ["11614737"], "metadata": {"source": "BEIR/SciFact", "difficulty": "unknown", "query_id": "1359"}}
+{"input": "The PRR MDA5 has a central DExD/H RNA helices domain.", "expected_output": ["31272411"], "metadata": {"source": "BEIR/SciFact", "difficulty": "unknown", "query_id": "1179"}}

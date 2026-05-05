@@ -11,7 +11,7 @@
   "dataStatus": "synthesized",
   "temperatureEnforced": false,
   "data": {
-    "action": null,
+    "action": "hybrid",
     "trainCount": null,
     "valCount": null
   },
