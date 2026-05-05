@@ -8,7 +8,7 @@
   "currentIteration": 0,
   "currentCommit": null,
   "completedPhases": [],
-  "dataStatus": "pending",
+  "dataStatus": "available",
   "temperatureEnforced": false,
   "data": {
     "action": null,
