@@ -12,14 +12,14 @@
   "temperatureEnforced": false,
   "data": {
     "action": "hybrid",
-    "trainCount": null,
-    "valCount": null
+    "trainCount": 50,
+    "valCount": 30
   },
   "eval": {
-    "action": null
+    "action": "design"
   },
   "optimization": {
-    "maxIterations": 20,
+    "maxIterations": 10,
     "sisyphusMode": true,
     "earlyStopEnabled": false,
     "baselineScore": null,
