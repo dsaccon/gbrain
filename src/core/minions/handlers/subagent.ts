@@ -326,6 +326,7 @@ export function makeSubagentHandler(deps: SubagentDeps) {
         const params: Anthropic.MessageCreateParamsNonStreaming = {
           model,
           max_tokens: 4096,
+          temperature: 0,
           system: [
             { type: 'text', text: systemPrompt, cache_control: { type: 'ephemeral' } },
           ] as any,

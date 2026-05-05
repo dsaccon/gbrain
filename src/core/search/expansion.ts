@@ -105,6 +105,7 @@ async function callHaikuForExpansion(query: string): Promise<string[]> {
   const response = await getClient().messages.create({
     model: 'claude-haiku-4-5-20251001',
     max_tokens: 300,
+    temperature: 0,
     system: systemText,
     tools: [
       {

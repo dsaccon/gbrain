@@ -383,6 +383,7 @@ Two reasons max, one phrase each.`;
   const msg = await client.create({
     model: verdictModel,
     max_tokens: 200,
+    temperature: 0,
     system: sys,
     messages: [{ role: 'user', content: `Transcript ${t.basename}:\n\n${trimmed}` }],
   });

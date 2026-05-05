@@ -9,7 +9,7 @@
   "currentCommit": null,
   "completedPhases": [],
   "dataStatus": "synthesized",
-  "temperatureEnforced": false,
+  "temperatureEnforced": true,
   "data": {
     "action": "hybrid",
     "trainCount": 50,
