@@ -1,0 +1,119 @@
+{
+  "case_id": "0044",
+  "case_input": {
+    "query": "compiled truth chunk position zero guarantee",
+    "category": "source_boost",
+    "difficulty": "hard"
+  },
+  "expected": [
+    "concepts/compiled-truth-dedup"
+  ],
+  "actual": "wintermute/chat/chat-2024-12-01",
+  "actual_top5": [
+    "wintermute/chat/chat-2024-12-01",
+    "concepts/compiled-truth-dedup",
+    "concepts/compiled-truth-dedup"
+  ],
+  "correct": false,
+  "total_latency_ms": 7265.543930999993,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 786,
+        "output": 53
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 249,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 18.110765999997966,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 85.10657999996329,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.0,
+    "D1": 0.0,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The bulk chat slug ranks #1 above the relevant curated concept slug (concepts/compiled-truth-dedup) which only appears at position #2, violating both the no-bulk-above-relevant rule for D1 and the curated-above-bulk rule for D2.",
+  "bridge_error": null
+}

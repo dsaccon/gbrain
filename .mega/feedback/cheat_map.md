@@ -2,8 +2,8 @@
 
 ## MUST DO
 
-- Iter 1's modest curated bump (1.5/1.3/1.4 → 2.0/1.6/1.8 + essays/=1.8) is the highest train score so far (0.42). Stay near those magnitudes; the iter 2 aggressive bump (2.0→3.5 etc) regressed train to 0.400 and val to 0.333.
-- **Add `wintermute/chat/` at 0.5 to DEFAULT_SOURCE_BOOSTS bulk tier** — the source-boost map predates a `openclaw/`-to-`wintermute/` data rename. Currently `wintermute/chat/*` is unmapped (factor 1.0) while `openclaw/chat/*` is mapped at 0.5. The data ships 22/50 train rows with `wintermute/chat/` distractors and 0/50 expected outputs. Adding the entry mirrors existing chat policy without affecting any expected-slug case.
+- Iter 1's curated boosts (originals/=2.0, concepts/=1.6, writing/=1.8, essays/=1.8) + iter 3's wintermute/chat/=0.5 are the current code state — best-iteration baseline (train=0.42).
+- **Pivot to vector-path emphasis.** Iter 3 confirmed source-boost magnitudes are exhausted at this data's adversarial keyword density (9× repetition in chat distractors). Vector path is immune to keyword density. Tune the RRF cosine blend ratio (0.7 rrf + 0.3 cosine, hardcoded at hybrid.ts:331) toward more cosine weight, OR raise COMPILED_TRUTH_BOOST (currently 2.0).
 
 ## MUST NOT
 
@@ -28,3 +28,4 @@
 - Iteration 0: train=0.400, val=0.367, qual=0.510, ct_top1=1.000, he_leak=0.000, score_monotonic=1.000
 - Iteration 1: train=0.420 (+0.020), qual=0.520, D1=0.660, D2=0.380; 1 fail→pass flip, 0 regressions. Magnitude insufficient — 29 cases still position-2 with bulk at #1.
 - Iteration 2: train=0.400 (-0.020), val=0.333 (vs v0=0.367, **-0.034**), qual=0.500, D1=0.640, D2=0.360. 0 fail→pass, 1 pass→fail. Aggressive curated bump (originals/=3.5) shifted within-curated ordering wrong — concepts/ should win over originals/ on case 0029. Failure mode insight: 22/30 train failures show a `wintermute/chat/` page at position 1, NOT mapped in DEFAULT_SOURCE_BOOSTS (factor 1.0).
+- Iteration 3: train=0.420 (back to iter 1 best), qual=0.520, D1=0.660, D2=0.380. 0 net flips. Reverted iter 2 magnitudes + added wintermute/chat/=0.5. The new entry was correctly registered in the SQL CASE (verified via direct PGLite probe) but the synthesized chat distractor body is keyword-pumped (~9× query repetition), so 0.5 boost still loses to 9× ts_rank. Magnitude lever exhausted on this data; need a different mechanism (vector emphasis or compiled-truth boost).

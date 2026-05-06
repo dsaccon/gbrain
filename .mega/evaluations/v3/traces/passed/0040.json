@@ -1,0 +1,119 @@
+{
+  "case_id": "0040",
+  "case_input": {
+    "query": "vercel edge runtime cold start latency",
+    "category": "synonym_recall",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/edge-runtime-cold-start"
+  ],
+  "actual": "concepts/edge-runtime-cold-start",
+  "actual_top5": [
+    "concepts/edge-runtime-cold-start",
+    "daily/2025-01-15",
+    "concepts/edge-runtime-cold-start"
+  ],
+  "correct": true,
+  "total_latency_ms": 7711.579583999992,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 788,
+        "output": 64
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 129,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 12.851418000005651,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 81.18901799997548,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.75,
+    "D1": 0.5,
+    "D2": 1.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant slug `concepts/edge-runtime-cold-start` appears first (position 1), satisfying top-3 placement, but the bulk daily slug also appears in position 2 (top-3), which triggers the 0.5 penalty per D1 rules; however, since the curated concept page ranks above the daily page, D2 scores 1.",
+  "bridge_error": null
+}

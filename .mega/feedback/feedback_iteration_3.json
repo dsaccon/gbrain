@@ -1,0 +1,79 @@
+{
+  "iteration": 3,
+  "timestamp": "2026-05-06T05:31:51Z",
+  "performance": {
+    "train_accuracy": 0.42,
+    "val_accuracy": null,
+    "train_delta": 0.019999999999999962,
+    "val_delta": null,
+    "delta_vs_best": {
+      "train": 0.0,
+      "val": null
+    },
+    "delta_vs_v0": {
+      "train": 0.019999999999999962,
+      "val": null
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 0,
+    "epoch_seed": 0,
+    "is_epoch_boundary": false
+  },
+  "strategy": [
+    "Revert iter 2 magnitudes back to iter 1 values (project's best so far).",
+    "Add wintermute/chat/=0.5 to bulk tier \u2014 config-data alignment fix mirroring openclaw/chat/=0.5.",
+    "cross_axis candidate iter1 was the same as the revert target \u2014 recorded skip (no-op adoption)."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": 1,
+    "degraded_axis": "latency",
+    "decision": "skip",
+    "reason": "Cross-axis candidate iter 1's fix was iter1-fix1 (curated tier 2.0/1.6/1.8/1.8); iter 3 already restoring those values via the magnitude revert. Adoption would be no-op."
+  },
+  "prioritized_fixes": [
+    {
+      "id": "iter3-fix1",
+      "tag": "unchanged",
+      "type": "code_fix",
+      "target_nodes": [
+        "search_keyword",
+        "search_vector"
+      ],
+      "description": "Two changes: (1) revert iter 2 curated-tier magnitudes (originals/ 3.5\u21922.0, concepts/ 2.5\u21921.6, writing/ 3.0\u21921.8, essays/ 3.0\u21921.8). (2) Add wintermute/chat/ at 0.5 to bulk tier \u2014 config alignment fix.",
+      "effect": "train identical to iter 1 (0.420), val not run (no momentum trigger). Top-5 distributions byte-identical to v1 \u2014 wintermute/chat/=0.5 entry registered correctly in resolveBoostMap and SQL CASE (verified directly), but synthesized chat distractors have 9\u00d7 repetition of query terms (artificially adversarial keyword density). The 0.5 factor still loses to 9\u00d7 ts_rank density in raw scoring. Direct probe confirms: search('homebrew') \u2192 essays/ wins (boost 1.8 \u00d7 ts_rank > chat 0.5 \u00d7 ts_rank); but real query 'homebrew analogy skill distribution' against real chat body \u2192 chat wins (chat ts_rank \u2248 9\u00d7 essays). Conclusion: source-boost magnitude lever is exhausted at this synthesized-data adversarial density. Iter 4 will pivot to the RRF cosine blend ratio (currently 0.7 rrf + 0.3 cosine) to give the vector path more weight \u2014 vector embeddings are semantic and immune to keyword-density attacks.",
+      "wisdom_source": null,
+      "cross_axis_source": null
+    }
+  ],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 48955,
+    "total_output_tokens": 3078,
+    "total_tokens": 52033,
+    "cost_usd": 0.05614351,
+    "delta_vs_best": {
+      "tokens": 10,
+      "cost_usd": 4.0260000000007234e-05
+    },
+    "delta_vs_v0": {
+      "tokens": 5,
+      "cost_usd": 2.0130000000000148e-05
+    }
+  },
+  "latency": {
+    "total_avg_ms": 122.80594417999811,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 13.97010515999944,
+      "search_vector": 108.83583901999867,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0
+    },
+    "delta_vs_prev": 4.100250699998924,
+    "delta_vs_best": 26.170242420002538,
+    "delta_vs_v0": -20.194314400005823
+  }
+}
