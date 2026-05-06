@@ -1,0 +1,63 @@
+{
+  "entries": [
+    {
+      "cluster_id": "cluster-1",
+      "cluster_fingerprint": "d1cdbce7fe0f359280b66e1ad8cc94a4f83b40e60be73c6dc8286faf693a5a6e",
+      "member_rec_ids": [
+        "rec-1@d88742bd",
+        "rec-1@d30b1f6f"
+      ],
+      "member_fingerprints": [
+        "d88742bd6585a2dba445002e6b6445ad6b8db4e08db2ac165dbf28b1d9b1d470",
+        "d30b1f6fe2cdac56789938010347381a24b8295a7490d840e45b5be2684822c9"
+      ],
+      "evaluator_ids": [
+        "optim-20260506T044210468"
+      ],
+      "skill_path": "/home/ubuntu/gbrain/.mega/meta/skills/pivot-ranking-ceiling/SKILL.md",
+      "skill_name": "pivot-ranking-ceiling",
+      "status": "succeeded:staging",
+      "evolution_baseline": null,
+      "auto_applied": [],
+      "ts": "2026-05-06T12:56:06Z"
+    },
+    {
+      "cluster_id": "cluster-2",
+      "cluster_fingerprint": "1943da54dea16cafe69443c18c9053ee58388384dbbffed76a8d90e6bf62da38",
+      "member_rec_ids": [
+        "rec-1@f61bfb56"
+      ],
+      "member_fingerprints": [
+        "f61bfb56b2cf0fbbc6e6caad4e4374c3ec28b8be4fc31501d165d2f612a985dd"
+      ],
+      "evaluator_ids": [
+        "optim-20260506T044210468"
+      ],
+      "skill_path": "/home/ubuntu/gbrain/.mega/meta/skills/decouple-dispatch-flags/SKILL.md",
+      "skill_name": "decouple-dispatch-flags",
+      "status": "succeeded:staging",
+      "evolution_baseline": null,
+      "auto_applied": [],
+      "ts": "2026-05-06T12:56:06Z"
+    },
+    {
+      "cluster_id": "cluster-3",
+      "cluster_fingerprint": "f76a7db5156b172210227e6eebf60087c5bd42349c92e21047b1eaa13be0394d",
+      "member_rec_ids": [
+        "rec-2@df55c2a4"
+      ],
+      "member_fingerprints": [
+        "df55c2a47192f90ca950fac3aa362038cc0a4900ffa6de9fbcb783060861c720"
+      ],
+      "evaluator_ids": [
+        "optim-20260506T044210468"
+      ],
+      "skill_path": "/home/ubuntu/gbrain/.mega/meta/skills/tighten-temporal-regex/SKILL.md",
+      "skill_name": "tighten-temporal-regex",
+      "status": "succeeded:staging",
+      "evolution_baseline": null,
+      "auto_applied": [],
+      "ts": "2026-05-06T12:56:06Z"
+    }
+  ]
+}
