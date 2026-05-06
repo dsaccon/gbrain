@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-06T05:00:11Z",
+  "current_iteration": 2,
+  "result": {
+    "candidates": [],
+    "current_axes": {},
+    "most_degraded_axis": null,
+    "filtering": {
+      "mean_accuracy": null,
+      "candidates_after_filter": 0,
+      "candidates_total": 2
+    },
+    "details": "Not enough iterations for cross-axis check (need >= 3)"
+  }
+}
