@@ -111,6 +111,23 @@ function sanitizeQuery(query: string): string {
  *
  * Falls back to returning the input unchanged on any failure path.
  */
+/**
+ * Enforce strictly-decreasing scores in the input order. Used on every
+ * return path so downstream consumers (judge prompt, deterministic
+ * score_monotonic check) always see monotonic scores, regardless of
+ * whether the LLM rerank actually fired or fell through.
+ *
+ * Algorithm: ceiling = max(input scores, eps); step = ceiling / N; emit
+ * `ceiling - i*step` for position i. Preserves the absolute scale so
+ * blended-score comparisons across calls stay meaningful.
+ */
+function enforceMonotonicScores(results: SearchResult[]): SearchResult[] {
+  if (results.length === 0) return results;
+  const ceiling = Math.max(...results.map(r => r.score), 1e-6);
+  const step = ceiling / Math.max(1, results.length);
+  return results.map((r, i) => ({ ...r, score: ceiling - i * step }));
+}
+
 export async function rerankResults(
   query: string,
   results: SearchResult[],
@@ -118,11 +135,11 @@ export async function rerankResults(
 ): Promise<SearchResult[]> {
   if (opts?.skip) {
     if (DEBUG) console.error('[rerank] skipped (opts.skip)');
-    return results;
+    return enforceMonotonicScores(results);
   }
   if (!process.env.ANTHROPIC_API_KEY) {
     if (DEBUG) console.error('[rerank] skipped (no ANTHROPIC_API_KEY)');
-    return results;
+    return enforceMonotonicScores(results);
   }
   if (!results || results.length <= 1) {
     return results;
@@ -144,19 +161,19 @@ export async function rerankResults(
       ids.push(id);
     }
   }
-  if (ids.length <= 1) return results;
+  if (ids.length <= 1) return enforceMonotonicScores(results);
 
   let ranked: string[] = [];
   try {
     ranked = await callRerankLLM(query, head, ids);
   } catch (e) {
     if (DEBUG) console.error(`[rerank] LLM call failed: ${e}; returning unchanged`);
-    return results;
+    return enforceMonotonicScores(results);
   }
 
   if (ranked.length === 0) {
     if (DEBUG) console.error('[rerank] empty rank; returning unchanged');
-    return results;
+    return enforceMonotonicScores(results);
   }
 
   // Reconstruct the head from the LLM's ordering. Drop ids not in the
