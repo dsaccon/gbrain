@@ -1,0 +1,129 @@
+{
+  "case_id": "0028",
+  "case_input": {
+    "query": "autopilot cycle phases order",
+    "category": "source_boost",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/autopilot-cycle-phases"
+  ],
+  "actual": "concepts/autopilot-cycle-phases",
+  "actual_top5": [
+    "concepts/autopilot-cycle-phases",
+    "concepts/autopilot-cycle-phases",
+    "wintermute/chat/session-2025-04-14-f"
+  ],
+  "correct": false,
+  "total_latency_ms": 10413.974823000026,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 786,
+        "output": 53
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 119,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 12.099664000037592,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 101.1935920000542,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 919.0313989999704,
+      "tokens": {
+        "input": 1162,
+        "output": 80
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `concepts/autopilot-cycle-phases` appears in positions 1 and 2 (top-3), but the bulk chat slug `wintermute/chat/session-2025-04-14-f` ranks above it with the highest score (0.8656), penalizing both D1 to 0.5 and D2 to 0.",
+  "bridge_error": null
+}

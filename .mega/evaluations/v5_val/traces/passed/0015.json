@@ -1,0 +1,129 @@
+{
+  "case_id": "0015",
+  "case_input": {
+    "query": "how does the two-stage CTE preserve HNSW index",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/vector-search-two-stage-cte"
+  ],
+  "actual": "concepts/vector-search-two-stage-cte",
+  "actual_top5": [
+    "concepts/vector-search-two-stage-cte",
+    "concepts/vector-search-two-stage-cte",
+    "wintermute/chat/session-2025-03-08-o"
+  ],
+  "correct": true,
+  "total_latency_ms": 10337.024298000004,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 794,
+        "output": 67
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 146,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 15.809697999997297,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 78.43188200003351,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 881.9803139999858,
+      "tokens": {
+        "input": 1209,
+        "output": 86
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug appears at position 1 with the highest score, and the bulk chat slug only appears at position 3, below both concept slug entries.",
+  "bridge_error": null
+}

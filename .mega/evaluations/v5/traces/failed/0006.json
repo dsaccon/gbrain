@@ -1,0 +1,129 @@
+{
+  "case_id": "0006",
+  "case_input": {
+    "query": "how does PGLite differ from regular postgres",
+    "category": "synonym_recall",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/pglite-vs-postgres"
+  ],
+  "actual": "concepts/pglite-vs-postgres",
+  "actual_top5": [
+    "concepts/pglite-vs-postgres",
+    "concepts/pglite-vs-postgres",
+    "daily/2025-03-05"
+  ],
+  "correct": false,
+  "total_latency_ms": 10969.463992999998,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 790,
+        "output": 65
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 135,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 13.450242999999318,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 97.60998199999449,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 1861.942579999988,
+      "tokens": {
+        "input": 1163,
+        "output": 72
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug (concepts/pglite-vs-postgres) appears in positions 1-2, but the bulk daily page ranks highest overall at position 3 with score 0.8636, placing above the curated concept page's best score, which triggers the D1 penalty and D2 failure.",
+  "bridge_error": null
+}

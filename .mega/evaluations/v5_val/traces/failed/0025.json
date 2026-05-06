@@ -1,0 +1,129 @@
+{
+  "case_id": "0025",
+  "case_input": {
+    "query": "storage tier db_only vs db_tracked path config",
+    "category": "source_boost",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/storage-tiering-config"
+  ],
+  "actual": "concepts/storage-tiering-config",
+  "actual_top5": [
+    "concepts/storage-tiering-config",
+    "concepts/storage-tiering-config",
+    "wintermute/chat/session-2025-02-22-ac"
+  ],
+  "correct": false,
+  "total_latency_ms": 10243.667543999996,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 791,
+        "output": 63
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 145,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 11.96601199998986,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 104.94050600001356,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 901.0339999999851,
+      "tokens": {
+        "input": 1185,
+        "output": 78
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug concepts/storage-tiering-config appears in positions 1-2, but the bulk chat slug ranks above it at position 3 with a higher score, and a bulk slug appears in top-3 above no curated page (the chat slug at rank 3 scores highest overall), so D1 is penalized to 0.5 and D2 is 0 because the bulk chat page ranks above the curated concept page in the final ordering.",
+  "bridge_error": null
+}

@@ -23,24 +23,51 @@ flowchart TD
     Vector -->|vector_results_per_variant| RRF["⚙️ rrf_fusion<br/>rrfFusion + compiled-truth boost<br/>+ cosine re-score + backlink boost"]
     Keyword -->|keyword_results| RRF
     RRF -->|fused_results| Dedup["⚙️ dedup_results<br/>4-layer dedup +<br/>compiled-truth guarantee"]
-    Dedup --> Out([SearchResult\[\]])
+    Dedup -->|deduped_results| Rerank["🤖 rerank_results<br/>rerankResults<br/>(claude-haiku-4-5-20251001)<br/>joint query-doc scorer<br/>bypassed when detail=high"]
+    Rerank --> Out([SearchResult\[\]])
 
     classDef llm fill:#fde68a,stroke:#b45309,color:#1f2937
     classDef code fill:#dbeafe,stroke:#1d4ed8,color:#1f2937
-    class Expand,Embed llm
+    class Expand,Embed,Rerank llm
     class Sanitize,SanOut,Keyword,Vector,RRF,Dedup code
 ```
 
-Legend: 🤖 LLM nodes (Haiku expansion, OpenAI embedding); ⚙️ Code nodes (sanitization, keyword search, vector search, RRF fusion, dedup). No agentic (🤝) nodes — there is no tool-using loop in this workflow; Haiku is called once with `tool_choice: { type: 'tool', name: 'expand_query' }` to constrain output shape, not to drive a reasoning loop.
+Legend: 🤖 LLM nodes (Haiku expansion, OpenAI embedding, Haiku cross-encoder rerank); ⚙️ Code nodes (sanitization, keyword search, vector search, RRF fusion, dedup). No agentic (🤝) nodes — neither LLM call drives a reasoning loop; both use `tool_choice` to constrain output shape.
 
-The 8 nodes mirror `scan-result.workflowNodes[0].nodes[]` 1-to-1. Per-node fields (file, function, inputs, outputs, code descriptions) live in `scan-result.json`; not duplicated here.
+The 9 nodes mirror `scan-result.workflowNodes[0].nodes[]` 1-to-1. Per-node fields (file, function, inputs, outputs, code descriptions) live in `scan-result.json`; not duplicated here.
+
+### `rerank_results` — what it does and why
+
+The 8-node pipeline before `rerank_results` produces independent scalar
+scores for `(query, document)` along two axes (ts_rank × source_factor and
+cosine × source_factor) and combines them via RRF + cosine re-score. When
+a bulk page (chat log, daily note) contains the query phrase verbatim ~9×
+its raw scores beat the curated essay's by 5–10× — a differential that
+constant per-prefix multipliers can't bridge without breaking intra-curated
+rank order.
+
+`rerank_results` is the joint scorer. One Haiku 4.5 call reads the user
+query and the top-K (default 10) deduplicated candidates side-by-side and
+emits an ordering. This is the canonical rerank-after-retrieve pattern
+(Cohere Rerank, Voyage Rerank, RankGPT, RankLLM). It runs after dedup so
+the LLM doesn't waste tokens on duplicate chunks of the same page.
+
+Bypass conditions (graceful fall-through to pre-rerank order):
+
+- `detail === 'high'` — temporal/event queries should keep natural ranking
+  (preserves the 3 fragile bulk-as-gold cases like `daily/2025-03-05`
+  for "daily notes from March 2025").
+- `ANTHROPIC_API_KEY` unset.
+- `opts.rerank === false` (caller opt-out).
+- LLM call fails or returns no usable ids — original ordering is returned.
 
 ## §3 LLM Configuration
 
 | Node | Type | Model | Temperature | Max tokens |
 |---|---|---|---|---|
-| `query_expansion` | LLM (Anthropic Messages API + tool use) | `claude-haiku-4-5-20251001` | not set (Anthropic default ≈ 1.0) | 300 |
+| `query_expansion` | LLM (Anthropic Messages API + tool use) | `claude-haiku-4-5-20251001` | 0 (set explicitly in `expansion.ts`) | 300 |
 | `embed_query_variants` | LLM (OpenAI Embeddings API) | `text-embedding-3-large` | n/a (embedding model) | n/a (8000-char input truncation; 1536 output dimensions) |
+| `rerank_results` | LLM (Anthropic Messages API + tool use) | `claude-haiku-4-5-20251001` | 0 (set explicitly in `rerank.ts`) | 400 |
 
 Notes:
 - `query_expansion` uses `tool_choice: { type: 'tool', name: 'expand_query' }` to force a structured output (the `alternative_queries: string[]` tool input schema). No temperature is passed; the SDK's default applies.

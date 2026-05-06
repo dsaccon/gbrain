@@ -1,0 +1,129 @@
+{
+  "case_id": "0004",
+  "case_input": {
+    "query": "forward reference bootstrap schema upgrade wedge",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/schema-forward-ref-bootstrap"
+  ],
+  "actual": "concepts/schema-forward-ref-bootstrap",
+  "actual_top5": [
+    "concepts/schema-forward-ref-bootstrap",
+    "concepts/schema-forward-ref-bootstrap",
+    "wintermute/chat/session-2025-02-08-q"
+  ],
+  "correct": false,
+  "total_latency_ms": 11244.978894,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 787,
+        "output": 53
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 104,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 20.34982100000343,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 83.66453800000454,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 1466.0914699999994,
+      "tokens": {
+        "input": 1140,
+        "output": 80
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `concepts/schema-forward-ref-bootstrap` appears in positions 1-2 (top-3), but the bulk chat slug `wintermute/chat/session-2025-02-08-q` ranks above it with a higher score (0.9036 vs 0.6165), making D1=0.5 and D2=0.",
+  "bridge_error": null
+}

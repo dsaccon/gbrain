@@ -1,0 +1,129 @@
+{
+  "case_id": "0029",
+  "case_input": {
+    "query": "rate lease concurrency cap anthropic inflight",
+    "category": "compiled_truth",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/rate-lease-concurrency"
+  ],
+  "actual": "concepts/rate-lease-concurrency",
+  "actual_top5": [
+    "concepts/rate-lease-concurrency",
+    "concepts/rate-lease-concurrency",
+    "wintermute/chat/session-2025-03-29-h"
+  ],
+  "correct": false,
+  "total_latency_ms": 10612.639728999988,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 789,
+        "output": 65
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 134,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.342245000007097,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 93.35306900006253,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 735.1327489999821,
+      "tokens": {
+        "input": 1168,
+        "output": 78
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": 0
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `concepts/rate-lease-concurrency` appears in positions 1 and 2 (top-3), but the bulk chat slug `wintermute/chat/session-2025-03-29-h` also appears in top-3 and ranks above it by score (0.8741 vs 0.6574), violating both the D1 bulk-above condition and D2 curated-above-bulk requirement.",
+  "bridge_error": null
+}

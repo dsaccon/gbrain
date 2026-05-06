@@ -1,0 +1,129 @@
+{
+  "case_id": "0033",
+  "case_input": {
+    "query": "soul audit identity interview template",
+    "category": "source_boost",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "writing/soul-audit-guide"
+  ],
+  "actual": "writing/soul-audit-guide",
+  "actual_top5": [
+    "writing/soul-audit-guide",
+    "writing/soul-audit-guide",
+    "wintermute/chat/session-2024-12-10-d"
+  ],
+  "correct": false,
+  "total_latency_ms": 8060.073485000001,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 785,
+        "output": 54
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 109,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 11.897500000020955,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 76.5269729999709,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 1162.168405000004,
+      "tokens": {
+        "input": 1132,
+        "output": 76
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `writing/soul-audit-guide` appears in positions 1-2 (top-3), but the bulk chat slug `wintermute/chat/session-2024-12-10-d` also appears in top-3 and ranks above it by score (0.9029 vs 0.7644), penalizing both D1 to 0.5 and D2 to 0.",
+  "bridge_error": null
+}

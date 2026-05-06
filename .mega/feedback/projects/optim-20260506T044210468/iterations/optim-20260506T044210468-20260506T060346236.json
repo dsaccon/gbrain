@@ -1,0 +1,896 @@
+{
+  "session_id": "optim-20260506T044210468-20260506T060346236",
+  "gateway_session_id": "optim-20260506T044210468-20260506T060346236",
+  "skills_root": "/home/ubuntu/.local/share/mega-code/skills",
+  "skills": [
+    {
+      "name": "analyze",
+      "path": "analyze/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "analyzing-query-performance",
+      "path": "analyzing-query-performance/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "azure-ai-projects-dotnet",
+      "path": "azure-ai-projects-dotnet/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "batch-inference-pipeline",
+      "path": "batch-inference-pipeline/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "building-classification-models",
+      "path": "building-classification-models/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "cloudflare-workers-observability",
+      "path": "cloudflare-workers-observability/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "copilot-usage-metrics",
+      "path": "copilot-usage-metrics/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "database-optimizer",
+      "path": "database-optimizer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "databricks-performance-tuning",
+      "path": "databricks-performance-tuning/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "detecting-performance-regressions",
+      "path": "detecting-performance-regressions/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "domain-ml",
+      "path": "domain-ml/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "embedding-strategies",
+      "path": "embedding-strategies/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "evaluating-machine-learning-models",
+      "path": "evaluating-machine-learning-models/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-observability",
+      "path": "exa-observability/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-reliability-patterns",
+      "path": "exa-reliability-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "go-concurrency-patterns",
+      "path": "go-concurrency-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "google-ads-manager",
+      "path": "google-ads-manager/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "groq-core-workflow-b",
+      "path": "groq-core-workflow-b/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "implementing-database-caching",
+      "path": "implementing-database-caching/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "insforge-debug",
+      "path": "insforge-debug/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "klingai-performance-tuning",
+      "path": "klingai-performance-tuning/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "llm-app-patterns",
+      "path": "llm-app-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "llm-evaluation",
+      "path": "llm-evaluation/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "llm-inference-batching-scheduler",
+      "path": "llm-inference-batching-scheduler/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "meta-tags-optimizer",
+      "path": "meta-tags-optimizer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "ml-model-training",
+      "path": "ml-model-training/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "model-evaluation-metrics",
+      "path": "model-evaluation-metrics/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "neon-postgres-egress-optimizer",
+      "path": "neon-postgres-egress-optimizer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "nlp-engineer",
+      "path": "nlp-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "nlp-pipeline-builder",
+      "path": "nlp-pipeline-builder/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "onnx-converter",
+      "path": "onnx-converter/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "optimize",
+      "path": "optimize/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "optimizing-sql-queries",
+      "path": "optimizing-sql-queries/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "performance-profiler",
+      "path": "performance-profiler/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "performance-profiling",
+      "path": "performance-profiling/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "performance-reporter",
+      "path": "performance-reporter/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "prompt-engineer",
+      "path": "prompt-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "python-background-jobs",
+      "path": "python-background-jobs/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-architect",
+      "path": "rag-architect/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-engineer",
+      "path": "rag-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-implementation",
+      "path": "rag-implementation/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rank-tracker",
+      "path": "rank-tracker/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "react-native-best-practices",
+      "path": "react-native-best-practices/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "senior-computer-vision",
+      "path": "senior-computer-vision/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "senior-data-engineer",
+      "path": "senior-data-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "senior-ml-engineer",
+      "path": "senior-ml-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "skills-status",
+      "path": "skills-status/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "sql-optimization",
+      "path": "sql-optimization/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "sql-optimization-patterns",
+      "path": "sql-optimization-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "sql-pro",
+      "path": "sql-pro/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "sql-query-optimization",
+      "path": "sql-query-optimization/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "streaming-inference-setup",
+      "path": "streaming-inference-setup/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "train-test-splitter",
+      "path": "train-test-splitter/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "training-machine-learning-models",
+      "path": "training-machine-learning-models/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "tuning-hyperparameters",
+      "path": "tuning-hyperparameters/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "typescript-expert",
+      "path": "typescript-expert/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "validating-performance-budgets",
+      "path": "validating-performance-budgets/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "vector-index-tuning",
+      "path": "vector-index-tuning/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "windsurf-performance-profiling",
+      "path": "windsurf-performance-profiling/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    }
+  ],
+  "wisdom_index": {
+    "W1": "73bdfe485de02443:16ece84be8379f78:f18acfb78b3cc677",
+    "W2": "d0ebac36a9b7a988:b8874287001f5c77:f18acfb78b3cc677",
+    "W3": "f18acfb78b3cc677:146375b3b635f87f:56e1a8e23455b206",
+    "W4": "f18acfb78b3cc677:19ec91bce0da85b4:26eb098568eb2afa",
+    "W5": "f18acfb78b3cc677:29914d7f9785a80b:f18acfb78b3cc677",
+    "W6": "f18acfb78b3cc677:41ff791f1ff13181:deaf862d1087ce1e",
+    "W7": "f18acfb78b3cc677:650e885bcbec74ec:650e885bcbec74ec",
+    "W8": "f18acfb78b3cc677:e722449ef51ef3b0:fc098a8d3c3a2622",
+    "W9": "f18acfb78b3cc677:fb7e232922ee598d:3c1a8e18c8b2ce9c",
+    "W10": "98e45e13f7818004:5a046ddf9aacaaf7:98e45e13f7818004",
+    "W11": "98e45e13f7818004:b73da0c9247d785f:98e45e13f7818004",
+    "W12": "98e45e13f7818004:fc1ee9720da92c12:98e45e13f7818004",
+    "W13": "50239b6e582e4166:4081e946b7c893ec:06610b7aa14021f3",
+    "W14": "308a01bbf954cea1:13affecf722883c0:308a01bbf954cea1",
+    "W15": "9051555ec382a37f:22cbdc0868caec59:9051555ec382a37f",
+    "W16": "ef6b414c8e26fdd8:0749312a9e806258:dbd6121583c16ff6",
+    "W17": "ef6b414c8e26fdd8:479ee615b7b865f3:ea4cfbcf3e8a3858",
+    "W18": "f018c8aa93b0e165:50f2864875b144f5:f018c8aa93b0e165",
+    "W19": "50913f508a46c4f3:c563165fa7f654dc:a25b0263c594b986",
+    "W20": "a553113b88f347db:480d370d80dc1a32:b374793e5f1277ba",
+    "W21": "5088a411fa34ac6e:d75e58be5f150575:e737f4a35ea6655d",
+    "W22": "b50ea1f11571f248:13affecf722883c0:e52fdf813c576f32",
+    "W23": "d515e6bf20538e66:ccdbbdfa6f8200ad:abf26589e3891350",
+    "W24": "c82f33df7fe59b4e:6bc9aedb35ffd41f:2a0ec21c0894901b",
+    "W25": "d515e6bf20538e66:74fd8f972d7e22a4:10012173618bb283",
+    "W26": "d515e6bf20538e66:7583c9055986ea97:10012173618bb283",
+    "W27": "87c0112b723fb780:bba4d2feb35c92dc:87c0112b723fb780",
+    "W28": "3277c157676ba472:74d579062b2d56d2:d760d63cd1b639c0",
+    "W29": "3277c157676ba472:f682a4bf50fc15bf:3277c157676ba472",
+    "W30": "ed4c9f737b9c9f59:423588931e330e53:ed4c9f737b9c9f59",
+    "W31": "c9948aa7f603185f:7c9eaabb06abfc70:c9948aa7f603185f",
+    "W32": "57e5d38ac5b3679b:eab6421052a9655f:faaf93bd08143f4f",
+    "W33": "74ded9a8852e186f:dfffafe731a5d0f9:8c4877663966ee94",
+    "W34": "5a331bcf66bb064a:265a2d860b2fb103:dbd6121583c16ff6",
+    "W35": "d8f6d71193982364:659b23b8fc9d432c:9db01d4e6ea74fa9",
+    "W36": "22156ff3dd027ad4:78d3ccb1759ec9fe:c6c4e797dcbca949",
+    "W37": "3149cba70261cfb8:216bdeeda5cc0b3d:6e476079904135fe",
+    "W38": "a6d75434f46fb4b4:216bdeeda5cc0b3d:fbb8d95bdc6db50a",
+    "W39": "3ac038a7f550f369:3ac038a7f550f369:f6d3db426e850b3a",
+    "W40": "59854a0ddf324df8:d75e58be5f150575:eb1bae9200801486",
+    "W41": "02957d0eebbd3975:ccdbbdfa6f8200ad:2be1b7d9e00b9d0a",
+    "W42": "289b1b498bd429b1:ccdbbdfa6f8200ad:6ad135dccc1d2cf4",
+    "W43": "b7c2594dcca3298a:ccdbbdfa6f8200ad:2be1b7d9e00b9d0a",
+    "W44": "90bf80a1337ada57:83e3e2a45ba1aaf7:ac8b84040db8cd7f",
+    "W45": "8d17dcb98f842bc3:146375b3b635f87f:8d17dcb98f842bc3",
+    "W46": "8d17dcb98f842bc3:652759e0ac6f1b2d:5d044b10383e9601",
+    "W47": "ac089dbc2b8cde23:6f953354b682c8a3:ac089dbc2b8cde23",
+    "W48": "228674f492cff09c:92ce0044fe494ca3:a2cba12dc71f4e51",
+    "W49": "4174a1ff82d1915e:146375b3b635f87f:a2cba12dc71f4e51",
+    "W50": "5677d83b6cf848ec:146375b3b635f87f:a2cba12dc71f4e51",
+    "W51": "d8da70a7c0542ba6:a392d4596b3d5c20:a2cba12dc71f4e51",
+    "W52": "de4668c450d9c30f:146375b3b635f87f:a2cba12dc71f4e51",
+    "W53": "41430e3123619b70:146375b3b635f87f:ac8b84040db8cd7f",
+    "W54": "41430e3123619b70:4ce152d53d71e882:ac8b84040db8cd7f",
+    "W55": "630b7262fed53a44:e8e43a32ef4824c1:630b7262fed53a44",
+    "W56": "d1a019b41e8c5690:7c51ba52d255741b:76761cd77eb3ee67",
+    "W57": "ec502bcb1ef7e6c5:f0e56fea70af84f0:f4e31fb67a8d17ee",
+    "W58": "33a4f8794008f52f:69aa4cab1a518c5e:4f353cec44ea8f10",
+    "W59": "7fe99f8cc0aba098:74bace374aa3adc0:55d83be14c5e98c8",
+    "W60": "9051555ec382a37f:87472bf86d3e6894:9051555ec382a37f"
+  },
+  "served_wisdoms": [
+    {
+      "wisdom_id": "50913f508a46c4f3:c563165fa7f654dc:a25b0263c594b986",
+      "description": "Batched inference and GPU acceleration",
+      "combined_score": 0.7117829998304291,
+      "stage": "preparation",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "87c0112b723fb780:bba4d2feb35c92dc:87c0112b723fb780",
+      "description": "TypeScript Migration and Tooling Strategy",
+      "combined_score": 0.7059544681419205,
+      "stage": "preparation",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "3277c157676ba472:f682a4bf50fc15bf:3277c157676ba472",
+      "description": "ML Model Conversion and Optimization",
+      "combined_score": 0.7054149258320024,
+      "stage": "preparation",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "74ded9a8852e186f:dfffafe731a5d0f9:8c4877663966ee94",
+      "description": "Transformer model fine-tuning and optimization",
+      "combined_score": 0.7006638469693073,
+      "stage": "preparation",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "3277c157676ba472:74d579062b2d56d2:d760d63cd1b639c0",
+      "description": "NLP pipeline evaluation and deployment",
+      "combined_score": 0.7054149258320024,
+      "stage": "preparation",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "b50ea1f11571f248:13affecf722883c0:e52fdf813c576f32",
+      "description": "RAG Quality Evaluation",
+      "combined_score": 0.7079340720176538,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "ef6b414c8e26fdd8:0749312a9e806258:dbd6121583c16ff6",
+      "description": "rag-system-evaluation",
+      "combined_score": 0.7235809517998207,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:19ec91bce0da85b4:26eb098568eb2afa",
+      "description": "Performance verification and validation",
+      "combined_score": 0.7779729312940441,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:74fd8f972d7e22a4:10012173618bb283",
+      "description": "Model evaluation and verification",
+      "combined_score": 0.7061426145564811,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:7583c9055986ea97:10012173618bb283",
+      "description": "classification evaluation and reporting",
+      "combined_score": 0.7061426145564811,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "5088a411fa34ac6e:d75e58be5f150575:e737f4a35ea6655d",
+      "description": "Automated model metric generation",
+      "combined_score": 0.7103300150822561,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "c82f33df7fe59b4e:6bc9aedb35ffd41f:2a0ec21c0894901b",
+      "description": "Systematic parameter optimization for batching",
+      "combined_score": 0.7064465317655536,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "d0ebac36a9b7a988:b8874287001f5c77:f18acfb78b3cc677",
+      "description": "Vector search performance monitoring",
+      "combined_score": 0.7779729312940441,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "ef6b414c8e26fdd8:479ee615b7b865f3:ea4cfbcf3e8a3858",
+      "description": "LLMOps monitoring and evaluation",
+      "combined_score": 0.7235809517998207,
+      "stage": "verification",
+      "step_id": "step-3"
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:ccdbbdfa6f8200ad:abf26589e3891350",
+      "description": "Machine learning model evaluation context analysis",
+      "combined_score": 0.70664197589625,
+      "stage": "verification",
+      "step_id": "step-3"
+    }
+  ],
+  "wisdoms": [
+    {
+      "wisdom_id": "73bdfe485de02443:16ece84be8379f78:f18acfb78b3cc677",
+      "name": "Optimization implementation and verification",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d0ebac36a9b7a988:b8874287001f5c77:f18acfb78b3cc677",
+      "name": "Vector search performance monitoring",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:146375b3b635f87f:56e1a8e23455b206",
+      "name": "Establishment of performance baselines",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:19ec91bce0da85b4:26eb098568eb2afa",
+      "name": "Performance verification and validation",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:29914d7f9785a80b:f18acfb78b3cc677",
+      "name": "Performance Benchmarking and Documentation",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:41ff791f1ff13181:deaf862d1087ce1e",
+      "name": "Optimization verification and validation",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:650e885bcbec74ec:650e885bcbec74ec",
+      "name": "SQL optimization verification",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:e722449ef51ef3b0:fc098a8d3c3a2622",
+      "name": "Kling AI Performance Verification",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f18acfb78b3cc677:fb7e232922ee598d:3c1a8e18c8b2ce9c",
+      "name": "Database egress reduction verification",
+      "score": 0.778,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "98e45e13f7818004:5a046ddf9aacaaf7:98e45e13f7818004",
+      "name": "Exa Result Quality Tracking",
+      "score": 0.7369,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "98e45e13f7818004:b73da0c9247d785f:98e45e13f7818004",
+      "name": "Exa Client Instrumentation",
+      "score": 0.7369,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "98e45e13f7818004:fc1ee9720da92c12:98e45e13f7818004",
+      "name": "Exa search quality monitoring",
+      "score": 0.7369,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "50239b6e582e4166:4081e946b7c893ec:06610b7aa14021f3",
+      "name": "Cloudflare Workers Analytics Engine Metrics",
+      "score": 0.7328,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "308a01bbf954cea1:13affecf722883c0:308a01bbf954cea1",
+      "name": "Embedding Quality Evaluation",
+      "score": 0.7304,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "9051555ec382a37f:22cbdc0868caec59:9051555ec382a37f",
+      "name": "Batch inference pipeline configuration and deployment",
+      "score": 0.7294,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ef6b414c8e26fdd8:0749312a9e806258:dbd6121583c16ff6",
+      "name": "rag-system-evaluation",
+      "score": 0.7236,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ef6b414c8e26fdd8:479ee615b7b865f3:ea4cfbcf3e8a3858",
+      "name": "LLMOps monitoring and evaluation",
+      "score": 0.7236,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f018c8aa93b0e165:50f2864875b144f5:f018c8aa93b0e165",
+      "name": "Multi-Dimensional Performance Analysis and Metric Correlation",
+      "score": 0.7148,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "50913f508a46c4f3:c563165fa7f654dc:a25b0263c594b986",
+      "name": "Batched inference and GPU acceleration",
+      "score": 0.7118,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "a553113b88f347db:480d370d80dc1a32:b374793e5f1277ba",
+      "name": "automated-metric-calculation",
+      "score": 0.7117,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5088a411fa34ac6e:d75e58be5f150575:e737f4a35ea6655d",
+      "name": "Automated model metric generation",
+      "score": 0.7103,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "b50ea1f11571f248:13affecf722883c0:e52fdf813c576f32",
+      "name": "RAG Quality Evaluation",
+      "score": 0.7079,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:ccdbbdfa6f8200ad:abf26589e3891350",
+      "name": "Machine learning model evaluation context analysis",
+      "score": 0.7066,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "c82f33df7fe59b4e:6bc9aedb35ffd41f:2a0ec21c0894901b",
+      "name": "Systematic parameter optimization for batching",
+      "score": 0.7064,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:74fd8f972d7e22a4:10012173618bb283",
+      "name": "Model evaluation and verification",
+      "score": 0.7061,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d515e6bf20538e66:7583c9055986ea97:10012173618bb283",
+      "name": "classification evaluation and reporting",
+      "score": 0.7061,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "87c0112b723fb780:bba4d2feb35c92dc:87c0112b723fb780",
+      "name": "TypeScript Migration and Tooling Strategy",
+      "score": 0.706,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "3277c157676ba472:74d579062b2d56d2:d760d63cd1b639c0",
+      "name": "NLP pipeline evaluation and deployment",
+      "score": 0.7054,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "3277c157676ba472:f682a4bf50fc15bf:3277c157676ba472",
+      "name": "ML Model Conversion and Optimization",
+      "score": 0.7054,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ed4c9f737b9c9f59:423588931e330e53:ed4c9f737b9c9f59",
+      "name": "Experiment status and performance monitoring",
+      "score": 0.7053,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "c9948aa7f603185f:7c9eaabb06abfc70:c9948aa7f603185f",
+      "name": "Optimization result reporting and insight generation",
+      "score": 0.7047,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "57e5d38ac5b3679b:eab6421052a9655f:faaf93bd08143f4f",
+      "name": "Google Ads Performance Optimization and Reporting",
+      "score": 0.7043,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "74ded9a8852e186f:dfffafe731a5d0f9:8c4877663966ee94",
+      "name": "Transformer model fine-tuning and optimization",
+      "score": 0.7007,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5a331bcf66bb064a:265a2d860b2fb103:dbd6121583c16ff6",
+      "name": "Retrieval performance evaluation",
+      "score": 0.7005,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d8f6d71193982364:659b23b8fc9d432c:9db01d4e6ea74fa9",
+      "name": "Copilot Metrics Presentation and Summarization",
+      "score": 0.6995,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "22156ff3dd027ad4:78d3ccb1759ec9fe:c6c4e797dcbca949",
+      "name": "Quantitative Data Analysis",
+      "score": 0.6986,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "3149cba70261cfb8:216bdeeda5cc0b3d:6e476079904135fe",
+      "name": "Go Fan-Out/Fan-In pipeline construction",
+      "score": 0.6984,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "a6d75434f46fb4b4:216bdeeda5cc0b3d:fbb8d95bdc6db50a",
+      "name": "Complex Workflow Orchestration",
+      "score": 0.6984,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "3ac038a7f550f369:3ac038a7f550f369:f6d3db426e850b3a",
+      "name": "Stakeholder Reporting and Strategic Recommendation Generation",
+      "score": 0.6965,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "59854a0ddf324df8:d75e58be5f150575:eb1bae9200801486",
+      "name": "AI Model Evaluation execution",
+      "score": 0.6965,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "02957d0eebbd3975:ccdbbdfa6f8200ad:2be1b7d9e00b9d0a",
+      "name": "Model evaluation metric configuration and generation",
+      "score": 0.6959,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "289b1b498bd429b1:ccdbbdfa6f8200ad:6ad135dccc1d2cf4",
+      "name": "Groq configuration optimization and reporting",
+      "score": 0.6959,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "b7c2594dcca3298a:ccdbbdfa6f8200ad:2be1b7d9e00b9d0a",
+      "name": "Machine learning dataset train-test partitioning",
+      "score": 0.6959,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "90bf80a1337ada57:83e3e2a45ba1aaf7:ac8b84040db8cd7f",
+      "name": "Optimize vision inference pipelines for real-time performance",
+      "score": 0.6943,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "8d17dcb98f842bc3:146375b3b635f87f:8d17dcb98f842bc3",
+      "name": "Statistical regression detection and threshold validation",
+      "score": 0.694,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "8d17dcb98f842bc3:652759e0ac6f1b2d:5d044b10383e9601",
+      "name": "statistical-ab-and-regression-testing",
+      "score": 0.694,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ac089dbc2b8cde23:6f953354b682c8a3:ac089dbc2b8cde23",
+      "name": "performance-evaluation-and-artifact-persistence",
+      "score": 0.6934,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "228674f492cff09c:92ce0044fe494ca3:a2cba12dc71f4e51",
+      "name": "InsForge Database Performance and Health Audit",
+      "score": 0.6912,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "4174a1ff82d1915e:146375b3b635f87f:a2cba12dc71f4e51",
+      "name": "SQL query performance diagnosis and monitoring",
+      "score": 0.6912,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5677d83b6cf848ec:146375b3b635f87f:a2cba12dc71f4e51",
+      "name": "Database Query Bottleneck Detection",
+      "score": 0.6912,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d8da70a7c0542ba6:a392d4596b3d5c20:a2cba12dc71f4e51",
+      "name": "Databricks query history analysis and benchmarking",
+      "score": 0.6912,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "de4668c450d9c30f:146375b3b635f87f:a2cba12dc71f4e51",
+      "name": "SQL Query Plan Analysis with EXPLAIN",
+      "score": 0.6912,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "41430e3123619b70:146375b3b635f87f:ac8b84040db8cd7f",
+      "name": "performance and cost optimization for data systems",
+      "score": 0.6908,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "41430e3123619b70:4ce152d53d71e882:ac8b84040db8cd7f",
+      "name": "High-throughput real-time inference optimization",
+      "score": 0.6908,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "630b7262fed53a44:e8e43a32ef4824c1:630b7262fed53a44",
+      "name": "SEO and GEO Data Collection and Parameter Definition",
+      "score": 0.6878,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d1a019b41e8c5690:7c51ba52d255741b:76761cd77eb3ee67",
+      "name": "UI performance auditing and diagnostic measurement",
+      "score": 0.6877,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ec502bcb1ef7e6c5:f0e56fea70af84f0:f4e31fb67a8d17ee",
+      "name": "CTR and Quality Alignment Verification",
+      "score": 0.687,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "33a4f8794008f52f:69aa4cab1a518c5e:4f353cec44ea8f10",
+      "name": "Quantitative prompt evaluation",
+      "score": 0.6868,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "7fe99f8cc0aba098:74bace374aa3adc0:55d83be14c5e98c8",
+      "name": "Optimization Impact Verification",
+      "score": 0.6865,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "9051555ec382a37f:87472bf86d3e6894:9051555ec382a37f",
+      "name": "streaming-inference-setup-implementation",
+      "score": 0.686,
+      "skill_ref": ""
+    }
+  ],
+  "usage": {
+    "token_count": 12108,
+    "cost_usd": 0.010881
+  }
+}

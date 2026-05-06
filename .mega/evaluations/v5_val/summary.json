@@ -1,0 +1,161 @@
+{
+  "version": 0,
+  "overall": {
+    "accuracy": 0.9333333333333333,
+    "total_cases": 30,
+    "passed": 28,
+    "failed": 2,
+    "n": 30,
+    "ci_95": [
+      0.7867654148312584,
+      0.9815229763754831
+    ]
+  },
+  "scores": {
+    "accuracy": 0.9333333333333333,
+    "qualitative_score": 0.925,
+    "D1_mean": 0.9166666666666666,
+    "D2_mean": 0.9333333333333333,
+    "compiled_truth_top1_rate": 0.8888888888888888,
+    "hard_exclude_leakage": 0.0,
+    "score_monotonic_rate": 1.0
+  },
+  "axes": {
+    "accuracy": {
+      "value": 0.9333333333333333,
+      "n": 30,
+      "ci_95": [
+        0.7867654148312584,
+        0.9815229763754831
+      ]
+    },
+    "qualitative_score": {
+      "value": 0.925,
+      "n": 30,
+      "ci_95": [
+        0.7867654148312584,
+        0.9815229763754831
+      ]
+    },
+    "latency": {
+      "value": 10126.248947966666,
+      "n": 30
+    },
+    "token_usage": {
+      "value": 60115,
+      "n": 30
+    }
+  },
+  "pass_gates": {
+    "primary": {
+      "threshold": 0.72,
+      "actual": 0.925,
+      "pass": true
+    },
+    "compiled_truth": {
+      "threshold": 0.8,
+      "actual": 0.8888888888888888,
+      "pass": true
+    },
+    "hard_exclude": {
+      "threshold": 0.0,
+      "actual": 0.0,
+      "pass": true
+    }
+  },
+  "eval_report": {
+    "eval_version": "1",
+    "n_cases": 30,
+    "accuracy": 0.925,
+    "compiled_truth_top1_rate": 0.8888888888888888,
+    "hard_exclude_leakage": 0.0,
+    "score_monotonic": 1.0,
+    "per_dim": {
+      "D1_mean": 0.9166666666666666,
+      "D2_mean": 0.9333333333333333
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 8,
+        "accuracy": 1.0,
+        "qualitative_score": 1.0,
+        "ci_95": [
+          0.6755924316585924,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 11,
+        "accuracy": 0.9090909090909091,
+        "qualitative_score": 0.9318181818181818,
+        "ci_95": [
+          0.6226415608917041,
+          0.9837678272946745
+        ]
+      },
+      "hard": {
+        "n": 11,
+        "accuracy": 0.9090909090909091,
+        "qualitative_score": 0.8636363636363636,
+        "ci_95": [
+          0.6226415608917041,
+          0.9837678272946745
+        ]
+      }
+    },
+    "pass": true,
+    "gates": {
+      "primary": {
+        "threshold": 0.72,
+        "actual": 0.925,
+        "pass": true
+      },
+      "compiled_truth": {
+        "threshold": 0.8,
+        "actual": 0.8888888888888888,
+        "pass": true
+      },
+      "hard_exclude": {
+        "threshold": 0.0,
+        "actual": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 8,
+      "accuracy": 1.0,
+      "qualitative_score": 1.0,
+      "ci_95": [
+        0.6755924316585924,
+        1.0
+      ]
+    },
+    "medium": {
+      "n": 11,
+      "accuracy": 0.9090909090909091,
+      "qualitative_score": 0.9318181818181818,
+      "ci_95": [
+        0.6226415608917041,
+        0.9837678272946745
+      ]
+    },
+    "hard": {
+      "n": 11,
+      "accuracy": 0.9090909090909091,
+      "qualitative_score": 0.8636363636363636,
+      "ci_95": [
+        0.6226415608917041,
+        0.9837678272946745
+      ]
+    }
+  },
+  "judge_cost": {
+    "model": "claude-sonnet-4-6",
+    "input_tokens": 16299,
+    "output_tokens": 1724,
+    "total_tokens": 18023,
+    "total_cost_usd": 0.074757
+  }
+}

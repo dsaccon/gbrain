@@ -1,0 +1,132 @@
+{
+  "case_id": "0035",
+  "case_input": {
+    "query": "what I wrote about agent identity soul values",
+    "category": "compiled_truth",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "writing/soul-audit-guide",
+    "originals/agent-identity-essay"
+  ],
+  "actual": "originals/agent-identity-essay",
+  "actual_top5": [
+    "originals/agent-identity-essay",
+    "originals/agent-identity-essay",
+    "writing/soul-audit-guide",
+    "writing/soul-audit-guide",
+    "wintermute/chat/session-2025-01-05-p"
+  ],
+  "correct": true,
+  "total_latency_ms": 8051.142608000024,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 788,
+        "output": 53
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 165,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.300925999996252,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 84.85604899999453,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 1089.2204400000046,
+      "tokens": {
+        "input": 1277,
+        "output": 100
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": 1
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "Both expected slugs appear in positions 1-3 (essay at #1, writing at #3), and the bulk chat page ranks last (#5) below all curated pages.",
+  "bridge_error": null
+}

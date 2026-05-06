@@ -113,15 +113,18 @@ WORKFLOW_NODES = [
     "search_vector",
     "rrf_fusion",
     "dedup_results",
+    # v5 redesign — final-stage cross-encoder rerank node (LLM, Haiku 4.5).
+    "rerank_results",
 ]
 
 # Per scan-result.json the LLM workflow nodes are:
-LLM_NODES = {"query_expansion", "embed_query_variants"}
+LLM_NODES = {"query_expansion", "embed_query_variants", "rerank_results"}
 
 # Models reachable from the workflow graph. Used to assemble pipeline_cost.json.
 PIPELINE_MODELS = {
     "query_expansion": "claude-haiku-4-5-20251001",
     "embed_query_variants": "text-embedding-3-large",
+    "rerank_results": "claude-haiku-4-5-20251001",
 }
 
 # Judge model - one tier higher than the pipeline's primary generation model
@@ -336,6 +339,7 @@ class _BridgeResponse:
     tokens: dict
     embed_tokens: dict
     haiku_tokens: dict
+    rerank_tokens: dict
     total_latency_ms: float
     error: Optional[dict]
 
@@ -426,6 +430,7 @@ class BunBridge:
             tokens=dict(payload.get("tokens") or {}),
             embed_tokens=dict(payload.get("embed_tokens") or {}),
             haiku_tokens=dict(payload.get("haiku_tokens") or {}),
+            rerank_tokens=dict(payload.get("rerank_tokens") or {}),
             total_latency_ms=float(payload.get("total_latency_ms") or 0.0),
             error=payload.get("error"),
         )
@@ -722,6 +727,8 @@ def _write_trace(*, output_dir: Path, outcome: _CaseOutcome, row: dict) -> None:
     embed_tokens_in = int(outcome.bridge.embed_tokens.get("input", 0) or 0)
     haiku_tokens_in = int(outcome.bridge.haiku_tokens.get("input", 0) or 0)
     haiku_tokens_out = int(outcome.bridge.haiku_tokens.get("output", 0) or 0)
+    rerank_tokens_in = int(outcome.bridge.rerank_tokens.get("input", 0) or 0)
+    rerank_tokens_out = int(outcome.bridge.rerank_tokens.get("output", 0) or 0)
 
     node_traces: list[dict] = []
     for nid in WORKFLOW_NODES:
@@ -731,6 +738,8 @@ def _write_trace(*, output_dir: Path, outcome: _CaseOutcome, row: dict) -> None:
             tokens = {"input": embed_tokens_in, "output": 0}
         elif nid == "query_expansion":
             tokens = {"input": haiku_tokens_in, "output": haiku_tokens_out}
+        elif nid == "rerank_results":
+            tokens = {"input": rerank_tokens_in, "output": rerank_tokens_out}
         else:
             tokens = {"input": 0, "output": 0}
         entry = {
@@ -740,7 +749,11 @@ def _write_trace(*, output_dir: Path, outcome: _CaseOutcome, row: dict) -> None:
             "latency_ms": latency,
             "tokens": tokens,
         }
-        if not recs and nid not in ("search_keyword", "search_vector"):
+        # search_keyword / search_vector are externally instrumented via the
+        # bridge's _trackNode wrapper; rerank_results is wall-clock-timed via
+        # the Anthropic prototype patch (tool-name discriminator). Everything
+        # else is ESM-sealed inside hybridSearch and not observable.
+        if not recs and nid not in ("search_keyword", "search_vector", "rerank_results"):
             entry["note"] = "ESM-sealed; not externally observable"
         node_traces.append(entry)
 
@@ -805,9 +818,13 @@ def _build_node_metrics(outcomes: list[_CaseOutcome], pricing: dict) -> list[dic
         embed_in = int(outcome.bridge.embed_tokens.get("input", 0) or 0)
         haiku_in = int(outcome.bridge.haiku_tokens.get("input", 0) or 0)
         haiku_out = int(outcome.bridge.haiku_tokens.get("output", 0) or 0)
+        rerank_in = int(outcome.bridge.rerank_tokens.get("input", 0) or 0)
+        rerank_out = int(outcome.bridge.rerank_tokens.get("output", 0) or 0)
         per_node["embed_query_variants"]["total_input_tokens"] += embed_in
         per_node["query_expansion"]["total_input_tokens"] += haiku_in
         per_node["query_expansion"]["total_output_tokens"] += haiku_out
+        per_node["rerank_results"]["total_input_tokens"] += rerank_in
+        per_node["rerank_results"]["total_output_tokens"] += rerank_out
 
     n = max(1, len(outcomes))
     out: list[dict] = []
@@ -838,8 +855,10 @@ def _build_pipeline_cost(outcomes: list[_CaseOutcome], pricing: dict) -> dict:
     embed_in = sum(int(o.bridge.embed_tokens.get("input", 0) or 0) for o in outcomes)
     haiku_in = sum(int(o.bridge.haiku_tokens.get("input", 0) or 0) for o in outcomes)
     haiku_out = sum(int(o.bridge.haiku_tokens.get("output", 0) or 0) for o in outcomes)
-    total_in = embed_in + haiku_in
-    total_out = haiku_out
+    rerank_in = sum(int(o.bridge.rerank_tokens.get("input", 0) or 0) for o in outcomes)
+    rerank_out = sum(int(o.bridge.rerank_tokens.get("output", 0) or 0) for o in outcomes)
+    total_in = embed_in + haiku_in + rerank_in
+    total_out = haiku_out + rerank_out
     primary_model = "text-embedding-3-large"
     embed_p = pricing.get("text-embedding-3-large", {})
     haiku_p = pricing.get("claude-haiku-4-5-20251001", {})
@@ -847,6 +866,8 @@ def _build_pipeline_cost(outcomes: list[_CaseOutcome], pricing: dict) -> dict:
         (embed_in / 1_000_000) * embed_p.get("input", 0)
         + (haiku_in / 1_000_000) * haiku_p.get("input", 0)
         + (haiku_out / 1_000_000) * haiku_p.get("output", 0)
+        + (rerank_in / 1_000_000) * haiku_p.get("input", 0)
+        + (rerank_out / 1_000_000) * haiku_p.get("output", 0)
     )
     return {
         "model": primary_model,

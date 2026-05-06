@@ -89,12 +89,17 @@ let _records: NodeRecord[] = [];
 let _tokens: Tokens = { input: 0, output: 0 };
 let _embedTokens: Tokens = { input: 0, output: 0 };
 let _haikuTokens: Tokens = { input: 0, output: 0 };
+// v5 redesign — per-Haiku-call buckets so the rerank node's token usage is
+// attributed separately from query_expansion. The pre-call instrumentation
+// (_patchAnthropic) routes by tool name: expand_query vs rerank_candidates.
+let _rerankTokens: Tokens = { input: 0, output: 0 };
 
 function _resetCase() {
   _records = [];
   _tokens = { input: 0, output: 0 };
   _embedTokens = { input: 0, output: 0 };
   _haikuTokens = { input: 0, output: 0 };
+  _rerankTokens = { input: 0, output: 0 };
 }
 
 function _trackNode<T extends (...args: any[]) => any>(nodeId: string, fn: T): T {
@@ -180,19 +185,37 @@ async function _patchAnthropic() {
         } else if (params && typeof params === 'object' && params.temperature !== 0) {
           params = { ...params, temperature: 0 };
         }
+        // v5 redesign — discriminate query_expansion vs rerank_results by
+        // the tool name attached to this call. Both nodes use Haiku 4.5 and
+        // tool-use, but their tools have different names (expand_query vs
+        // rerank_candidates). We also wall-clock-time the rerank call so its
+        // node trace surfaces real latency instead of 0.
+        const toolName = Array.isArray(params?.tools) && params.tools.length > 0
+          ? params.tools[0]?.name
+          : undefined;
+        const isRerank = toolName === 'rerank_candidates';
+        const t0 = isRerank ? performance.now() : 0;
         const res = await orig.call(this, params, ...rest);
+        if (isRerank) {
+          _records.push({ node_id: 'rerank_results', latency_ms: performance.now() - t0 });
+        }
         if (res?.usage) {
           _tokens.input += res.usage.input_tokens ?? 0;
           _tokens.output += res.usage.output_tokens ?? 0;
-          _haikuTokens.input += res.usage.input_tokens ?? 0;
-          _haikuTokens.output += res.usage.output_tokens ?? 0;
+          if (isRerank) {
+            _rerankTokens.input += res.usage.input_tokens ?? 0;
+            _rerankTokens.output += res.usage.output_tokens ?? 0;
+          } else {
+            _haikuTokens.input += res.usage.input_tokens ?? 0;
+            _haikuTokens.output += res.usage.output_tokens ?? 0;
+          }
         }
         return res;
       };
       proto.__megaPatched = true;
     }
   } catch (_) {
-    // Anthropic SDK not installed — expansion silently no-ops.
+    // Anthropic SDK not installed — expansion + rerank silently no-op.
   }
 }
 
@@ -341,10 +364,14 @@ async function runCase(req: CaseRequest): Promise<any> {
     const catOpts = _categoryOptions(req.category);
     const limit = req.limit ?? 20;
     const expansion = !!process.env.ANTHROPIC_API_KEY;
+    // v5 redesign — rerank is on by default; hybridSearch self-bypasses when
+    // detail==='high' (temporal cases) or ANTHROPIC_API_KEY is unset.
+    const rerank = !!process.env.ANTHROPIC_API_KEY;
     const results = await hybridMod.hybridSearch(engine, req.query, {
       limit,
       expansion,
       expandFn: expansion ? expansionMod.expandQuery : undefined,
+      rerank,
       ...catOpts,
     });
 
@@ -356,6 +383,7 @@ async function runCase(req: CaseRequest): Promise<any> {
       tokens: { ..._tokens },
       embed_tokens: { ..._embedTokens },
       haiku_tokens: { ..._haikuTokens },
+      rerank_tokens: { ..._rerankTokens },
       total_latency_ms: performance.now() - t0,
       error: null,
     };
@@ -368,6 +396,7 @@ async function runCase(req: CaseRequest): Promise<any> {
       tokens: { ..._tokens },
       embed_tokens: { ..._embedTokens },
       haiku_tokens: { ..._haikuTokens },
+      rerank_tokens: { ..._rerankTokens },
       total_latency_ms: performance.now() - t0,
       error: { type: e?.constructor?.name ?? 'Error', message: e?.message ?? String(e) },
     };

@@ -1,0 +1,129 @@
+{
+  "case_id": "0015",
+  "case_input": {
+    "query": "how does the two-stage CTE preserve HNSW index",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/vector-search-two-stage-cte"
+  ],
+  "actual": "concepts/vector-search-two-stage-cte",
+  "actual_top5": [
+    "concepts/vector-search-two-stage-cte",
+    "concepts/vector-search-two-stage-cte",
+    "wintermute/chat/session-2025-03-08-o"
+  ],
+  "correct": false,
+  "total_latency_ms": 10644.904240000003,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 794,
+        "output": 64
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 145,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 13.049216999992495,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 149.9273529999773,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 999.819095999992,
+      "tokens": {
+        "input": 1209,
+        "output": 86
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `concepts/vector-search-two-stage-cte` appears in positions 1 and 2 (top-3), but the bulk chat slug `wintermute/chat/session-2025-03-08-o` ranks at position 3 above no curated result only because the curated slug does appear higher—however, D2 fails because the bulk chat page (score 0.8459) ranks above both curated chunks in the final ordering, meaning a bulk page ranks above all",
+  "bridge_error": null
+}

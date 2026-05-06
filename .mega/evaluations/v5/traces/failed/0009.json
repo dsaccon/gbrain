@@ -1,0 +1,129 @@
+{
+  "case_id": "0009",
+  "case_input": {
+    "query": "PII scrubber emails phones credit card JWT tokens",
+    "category": "compiled_truth",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/eval-capture-pii-scrub"
+  ],
+  "actual": "concepts/eval-capture-pii-scrub",
+  "actual_top5": [
+    "concepts/eval-capture-pii-scrub",
+    "concepts/eval-capture-pii-scrub",
+    "wintermute/chat/session-2025-04-07-y"
+  ],
+  "correct": false,
+  "total_latency_ms": 13389.652482999998,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 791,
+        "output": 69
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 154,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 18.699459000010393,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 85.38152699999046,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 3203.355641999995,
+      "tokens": {
+        "input": 1191,
+        "output": 84
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": 1
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant concept slug appears in positions 1-2, but the bulk chat slug (wintermute/chat/session-2025-04-07-y) has the highest score (0.8835) and ranks above the curated concept page in raw score terms, and since a bulk slug appears in top-3 above the relevant slug by score, D1 is 0.5 and D2 is 0.",
+  "bridge_error": null
+}

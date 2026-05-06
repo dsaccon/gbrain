@@ -1,0 +1,129 @@
+{
+  "case_id": "0016",
+  "case_input": {
+    "query": "soft delete page restore purge cycle",
+    "category": "source_boost",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/soft-delete-page-lifecycle"
+  ],
+  "actual": "concepts/soft-delete-page-lifecycle",
+  "actual_top5": [
+    "concepts/soft-delete-page-lifecycle",
+    "concepts/soft-delete-page-lifecycle",
+    "wintermute/chat/session-2025-04-25-z"
+  ],
+  "correct": false,
+  "total_latency_ms": 10873.522223999986,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 787,
+        "output": 59
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 125,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 35.35115799997584,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 135.29387400005362,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 1081.0468929999915,
+      "tokens": {
+        "input": 1182,
+        "output": 80
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant slug `concepts/soft-delete-page-lifecycle` appears in positions 1-2, but the bulk chat slug `wintermute/chat/session-2025-04-25-z` scores highest (0.8938) and ranks above the relevant curated page in the compiled_truth chunk ordering, violating both the bulk-above-relevant condition for D1 and the source ranking quality requirement for D2.",
+  "bridge_error": null
+}

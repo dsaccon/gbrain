@@ -1,0 +1,129 @@
+{
+  "case_id": "0019",
+  "case_input": {
+    "query": "markdown skills as recipes homebrew",
+    "category": "source_boost",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "essays/markdown-skills-as-recipes"
+  ],
+  "actual": "essays/markdown-skills-as-recipes",
+  "actual_top5": [
+    "essays/markdown-skills-as-recipes",
+    "essays/markdown-skills-as-recipes",
+    "wintermute/chat/session-2025-02-04-b"
+  ],
+  "correct": false,
+  "total_latency_ms": 9828.243560999981,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 786,
+        "output": 53
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 101,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.86448299998301,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 150.52916299997014,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 920.5854560000007,
+      "tokens": {
+        "input": 1133,
+        "output": 80
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant essay slug appears in positions 1-2 (top-3), but the bulk chat slug ranks above it at position 3 with a higher score, and since a bulk slug appears in top-3 above the relevant slug's best position is debatable—however the chat slug does rank above the curated essay in the final ordering, triggering the 0.5 penalty for D1 and 0 for D2.",
+  "bridge_error": null
+}

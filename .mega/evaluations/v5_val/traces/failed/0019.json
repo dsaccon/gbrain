@@ -1,0 +1,129 @@
+{
+  "case_id": "0019",
+  "case_input": {
+    "query": "source boost ranking curated vs chat logs",
+    "category": "source_boost",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "originals/search-ranking-design"
+  ],
+  "actual": "originals/search-ranking-design",
+  "actual_top5": [
+    "originals/search-ranking-design",
+    "originals/search-ranking-design",
+    "wintermute/chat/session-2025-02-18-g"
+  ],
+  "correct": false,
+  "total_latency_ms": 8414.084398999985,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 788,
+        "output": 64
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 153,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.094932000007248,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 80.63066799996886,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 762.4432099999976,
+      "tokens": {
+        "input": 1184,
+        "output": 78
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The relevant curated slug appears at position 1, but the bulk chat slug at position 3 has a higher raw score (0.8604 vs 0.7779), and since the chat result ranks above the curated result by score (even if position ordering shows otherwise), the source boost is failing to suppress the chat log below the curated essay — D1 is 0.5 because a bulk slug is in top-3 alongside the relevant slug, and D2 is ",
+  "bridge_error": null
+}

@@ -16,6 +16,7 @@ import { embed } from '../embedding.ts';
 import { dedupResults } from './dedup.ts';
 import { autoDetectDetail } from './intent.ts';
 import { expandAnchors, hydrateChunks } from './two-pass.ts';
+import { rerankResults } from './rerank.ts';
 
 const RRF_K = 60;
 const COMPILED_TRUTH_BOOST = 3.0;
@@ -56,6 +57,18 @@ export interface HybridSearchOpts extends SearchOpts {
     maxTypeRatio?: number;
     maxPerPage?: number;
   };
+  /**
+   * Final-stage cross-encoder rerank. When true (default ON), the top-K
+   * deduplicated candidates are reordered by a single Haiku 4.5 call that
+   * scores the (query, document) pair jointly rather than relying on the
+   * multiplicative ts_rank × source_factor / cosine × source_factor signals
+   * of the upstream nodes. Bypassed automatically when detail==='high'
+   * (temporal queries) or ANTHROPIC_API_KEY is unset; failures fall through
+   * to the pre-rerank ordering. Set rerank=false to skip explicitly.
+   */
+  rerank?: boolean;
+  /** Top-K candidates to feed to the reranker. Default 10. Tail is preserved. */
+  rerankTopK?: number;
   /**
    * v0.25.0 — optional side-channel for what hybridSearch actually did
    * (vector ran or fell back, expansion fired or didn't, post-auto-detect
@@ -241,8 +254,27 @@ export async function hybridSearch(
     return hybridSearch(engine, query, { ...opts, detail: 'high' });
   }
 
+  // Cross-encoder rerank (final stage). Joint (query, doc) scoring escapes
+  // the constant-multiplier ceiling of source-boost — the upstream nodes
+  // score query and doc independently then multiply, which cannot bridge
+  // a 5–10× raw-score differential when a bulk page contains the query
+  // verbatim. The reranker reads query + candidates together and picks
+  // the page that actually answers, like Cohere/Voyage rerank.
+  //
+  // Bypassed when detail=high (temporal queries should keep natural ranking),
+  // when ANTHROPIC_API_KEY is unset, when rerank===false, or on LLM failure
+  // (graceful fall-through inside rerankResults).
+  const rerankEnabled = opts?.rerank !== false && detail !== 'high';
+  let final: SearchResult[] = deduped;
+  if (rerankEnabled && deduped.length > 1) {
+    final = await rerankResults(query, deduped, {
+      topK: opts?.rerankTopK,
+      skip: false,
+    });
+  }
+
   emitMeta({ vector_enabled: true, detail_resolved: detailResolved, expansion_applied: expansionApplied });
-  return deduped.slice(offset, offset + limit);
+  return final.slice(offset, offset + limit);
 }
 
 /**

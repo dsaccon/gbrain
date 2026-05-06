@@ -1,0 +1,132 @@
+{
+  "case_id": "0030",
+  "case_input": {
+    "query": "how does the skill routing table decide which skill to invoke",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "writing/resolver-routing-design",
+    "concepts/skill-routing-table"
+  ],
+  "actual": "writing/resolver-routing-design",
+  "actual_top5": [
+    "writing/resolver-routing-design",
+    "writing/resolver-routing-design",
+    "concepts/skill-routing-table",
+    "concepts/skill-routing-table",
+    "wintermute/chat/session-2025-01-28-x"
+  ],
+  "correct": false,
+  "total_latency_ms": 8898.303433000052,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 791,
+        "output": 63
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 173,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.414676000014879,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 87.8256570000085,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 974.1312920000055,
+      "tokens": {
+        "input": 1282,
+        "output": 98
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.0,
+    "D1": 0.0,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 0
+  },
+  "judge_reasoning": "The bulk chat slug ranks #5 with score 0.9350 but the relevant curated slugs appear in positions 1-4; however, D1 is 0 because a bulk slug (chat) ranks above all relevant slugs by score (0.9350 > 0.5927), and D2 is 0 for the same reason.",
+  "bridge_error": null
+}
