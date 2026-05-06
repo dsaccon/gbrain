@@ -11,7 +11,9 @@ export type QueryIntent = 'entity' | 'temporal' | 'event' | 'general';
 
 // Temporal patterns: questions about when things happened, meeting history
 const TEMPORAL_PATTERNS = [
-  /\bwhen\b/i,
+  // \bwhen\b alone is too broad ("when does X suggest Y" is not temporal);
+  // narrow to past-tense / event-history contexts.
+  /\bwhen\s+(did|was|were|had|has|have|happened?|started|finished|ended|occurred|launched|met|spoke|talked|called|chatted|seen|heard)\b/i,
   /\blast\s+(met|meeting|call|conversation|chat|talked|spoke|seen|heard|time)\b/i,
   /\brecent(ly)?\b/i,
   /\bhistory\b/i,
