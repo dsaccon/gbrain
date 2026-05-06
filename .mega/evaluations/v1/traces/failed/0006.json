@@ -1,0 +1,119 @@
+{
+  "case_id": "0006",
+  "case_input": {
+    "query": "how does PGLite differ from regular postgres",
+    "category": "synonym_recall",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/pglite-vs-postgres"
+  ],
+  "actual": "daily/2025-03-05",
+  "actual_top5": [
+    "daily/2025-03-05",
+    "concepts/pglite-vs-postgres",
+    "concepts/pglite-vs-postgres"
+  ],
+  "correct": false,
+  "total_latency_ms": 7204.111601999997,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 790,
+        "output": 65
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 135,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.743231000000378,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 75.92109000000346,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug appears in positions 2-3, but a bulk daily slug ranks first above it, violating both the top-3 clean ranking requirement for D1 and the curated-above-bulk requirement for D2.",
+  "bridge_error": null
+}

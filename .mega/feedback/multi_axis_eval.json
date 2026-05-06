@@ -1,20 +1,20 @@
 {
   "axis_bests": {
     "latency": {
-      "iteration": 0,
-      "value": 143.00025858000393
+      "iteration": 1,
+      "value": 96.63570175999557
     },
     "token_usage": {
-      "iteration": 0,
-      "value": 52028
+      "iteration": 1,
+      "value": 52023
     },
     "accuracy": {
-      "iteration": 0,
-      "value": 0.4
+      "iteration": 1,
+      "value": 0.42
     },
     "qualitative_score": {
-      "iteration": 0,
-      "value": 0.51
+      "iteration": 1,
+      "value": 0.52
     }
   },
   "iterations": [
@@ -26,6 +26,18 @@
         "token_usage": 52028,
         "accuracy": 0.4,
         "qualitative_score": 0.51
+      }
+    },
+    {
+      "iteration": 1,
+      "commits": [
+        "409b571"
+      ],
+      "axes": {
+        "latency": 96.63570175999557,
+        "token_usage": 52023,
+        "accuracy": 0.42,
+        "qualitative_score": 0.52
       }
     }
   ]

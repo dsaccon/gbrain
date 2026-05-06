@@ -2,7 +2,7 @@
 
 ## MUST DO
 
-(empty — no fixes applied yet)
+- Tune DEFAULT_SOURCE_BOOSTS magnitudes upward for curated tier (originals/, concepts/, writing/, essays/) — directionally correct lever for D2=0.00 swamp failures. Iter 1 took curated 1.5/1.3/1.4 → 2.0/1.6/1.8 and added essays/=1.8; +0.02 train but only 1/30 case flip — magnitude still insufficient. Larger bumps remain on the table.
 
 ## MUST NOT
 
@@ -23,3 +23,4 @@
 ## PROGRESS
 
 - Iteration 0: train=0.400, val=0.367, qual=0.510, ct_top1=1.000, he_leak=0.000, score_monotonic=1.000
+- Iteration 1: train=0.420 (+0.020), qual=0.520, D1=0.660, D2=0.380; 1 fail→pass flip, 0 regressions. Magnitude insufficient — 29 cases still position-2 with bulk at #1.
