@@ -87,6 +87,18 @@
         "accuracy": 0.88,
         "qualitative_score": 0.88
       }
+    },
+    {
+      "iteration": 6,
+      "commits": [
+        "c2c48b0"
+      ],
+      "axes": {
+        "latency": 942.3397464200011,
+        "token_usage": 103311,
+        "accuracy": 0.86,
+        "qualitative_score": 0.87
+      }
     }
   ]
 }
