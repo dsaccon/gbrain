@@ -15,12 +15,12 @@
 
 export const DEFAULT_SOURCE_BOOSTS: Record<string, number> = {
   // Curated, opinionated, high-signal — Garry's own writing
-  'originals/': 3.5,
+  'originals/': 2.0,
   // Reusable knowledge frameworks
-  'concepts/': 2.5,
+  'concepts/': 1.6,
   // Long-form essays / articles
-  'writing/': 3.0,
-  'essays/': 3.0,
+  'writing/': 1.8,
+  'essays/': 1.8,
   // Entity pages
   'people/': 1.2,
   'companies/': 1.2,
@@ -38,6 +38,7 @@ export const DEFAULT_SOURCE_BOOSTS: Record<string, number> = {
   'media/x/': 0.7,
   // Chat transcripts — massive, noisy, swamp keyword queries
   'openclaw/chat/': 0.5,
+  'wintermute/chat/': 0.5,
 };
 
 /**
