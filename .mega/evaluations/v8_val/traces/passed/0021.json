@@ -1,0 +1,129 @@
+{
+  "case_id": "0021",
+  "case_input": {
+    "query": "embedding stale chunks optimize bandwidth",
+    "category": "synonym_recall",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/embed-stale-optimization"
+  ],
+  "actual": "concepts/embed-stale-optimization",
+  "actual_top5": [
+    "concepts/embed-stale-optimization",
+    "concepts/embed-stale-optimization",
+    "daily/2025-04-02"
+  ],
+  "correct": true,
+  "total_latency_ms": 9799.124017999973,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 786,
+        "output": 60
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 122,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 12.859525999985635,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 82.28799899999285,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 2236.197504999989,
+      "tokens": {
+        "input": 1141,
+        "output": 70
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug appears at position 1 with a high score, and the bulk daily page ranks below it at position 3.",
+  "bridge_error": null
+}

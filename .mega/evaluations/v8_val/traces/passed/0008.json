@@ -1,0 +1,129 @@
+{
+  "case_id": "0008",
+  "case_input": {
+    "query": "pages written by dream cycle should not be re-ingested as transcripts",
+    "category": "hard_exclude_bypass",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/dream-output-marker-guard"
+  ],
+  "actual": "concepts/dream-output-marker-guard",
+  "actual_top5": [
+    "concepts/dream-output-marker-guard",
+    "concepts/dream-output-marker-guard",
+    "wintermute/chat/session-2025-03-30-aj"
+  ],
+  "correct": true,
+  "total_latency_ms": 8779.587306000001,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 795,
+        "output": 61
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 130,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 17.99908000000869,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 93.73020600002201,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 928.7911469999963,
+      "tokens": {
+        "input": 1181,
+        "output": 80
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug appears at position 1 with a high score, and the bulk chat page ranks below it at position 3.",
+  "bridge_error": null
+}

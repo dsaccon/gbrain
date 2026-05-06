@@ -1,0 +1,128 @@
+{
+  "case_id": "0037",
+  "case_input": {
+    "query": "what is the worker-id routing for seed vs batch output files",
+    "category": "compiled_truth",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/data-worker-output-routing"
+  ],
+  "actual": "concepts/data-worker-output-routing",
+  "actual_top5": [
+    "concepts/data-worker-output-routing",
+    "wintermute/chat/session-2025-05-01-aa"
+  ],
+  "correct": true,
+  "total_latency_ms": 12118.66156800004,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 793,
+        "output": 65
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 135,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 13.648576999956276,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 79.51037999999244,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "rerank_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 704.6381399999955,
+      "tokens": {
+        "input": 1072,
+        "output": 67
+      }
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": 1
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug ranks first with a high score (0.9426), and the bulk chat slug ranks below it at position 2.",
+  "bridge_error": null
+}

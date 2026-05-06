@@ -1,0 +1,80 @@
+{
+  "iteration": 8,
+  "timestamp": "2026-05-06T07:33:46Z",
+  "performance": {
+    "train_accuracy": 0.94,
+    "val_accuracy": 0.9666666666666667,
+    "train_delta": 0.05999999999999994,
+    "val_delta": 0.03366666666666662,
+    "delta_vs_best": {
+      "train": 0.05999999999999994,
+      "val": 0.03366666666666662
+    },
+    "delta_vs_v0": {
+      "train": 0.5399999999999999,
+      "val": 0.5996666666666667
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 1,
+    "epoch_seed": 1,
+    "is_epoch_boundary": false
+  },
+  "strategy": [
+    "Decouple include-prefixes from temporal-bypass in bridge category options.",
+    "hard_exclude_bypass keeps include_slug_prefixes opt-in but no longer sets detail=high \u2014 rerank fires for these cases."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": 5,
+    "degraded_axis": "qualitative_score",
+    "decision": "skip",
+    "reason": "Cross-axis candidate iter 5 (rerank redesign) is in scope."
+  },
+  "prioritized_fixes": [
+    {
+      "id": "iter8-fix1",
+      "tag": "success",
+      "type": "code_fix",
+      "target_nodes": [
+        "search_keyword",
+        "search_vector",
+        "rerank_results"
+      ],
+      "description": "Decoupled include-prefixes from temporal-bypass in .mega/bridge/run_hybrid_query.ts _categoryOptions for hard_exclude_bypass category. Now sets {include_slug_prefixes: HARD_EXCLUDE_PREFIXES} only.",
+      "effect": "train 0.88 \u2192 0.94 (+0.06), val 0.933 \u2192 0.967 (+0.034). 3 fail\u2192pass (cases 0014, 0018, 0026 \u2014 all hard_exclude_bypass), 0 regressions. D1 0.93 \u2192 0.95, D2 0.84 \u2192 0.90. ct_top1=1.0, he_leak=0.0. BOTH axes exceed target 0.918 (train 0.94, val 0.967). Optimization complete.",
+      "wisdom_source": null,
+      "cross_axis_source": null
+    }
+  ],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 100739,
+    "total_output_tokens": 6288,
+    "total_tokens": 107027,
+    "cost_usd": 0.12397228999999998,
+    "delta_vs_best": {
+      "tokens": 3693,
+      "cost_usd": 0.004571089999999986
+    },
+    "delta_vs_v0": {
+      "tokens": 54999,
+      "cost_usd": 0.06784890999999998
+    }
+  },
+  "latency": {
+    "total_avg_ms": 1058.6478134199997,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 14.591456719997495,
+      "search_vector": 109.47680020000185,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0,
+      "rerank_results": 934.5795565000004
+    },
+    "delta_vs_prev": -43.207331340004885,
+    "delta_vs_best": -173.31193845999474,
+    "delta_vs_v0": 915.6475548399958
+  }
+}

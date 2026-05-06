@@ -4,11 +4,12 @@
   "projectRoot": "/home/ubuntu/gbrain",
   "baseBranch": "master",
   "branch": "mega/1777951878",
-  "currentPhase": "optimization",
-  "currentIteration": 7,
+  "currentPhase": "completed",
+  "currentIteration": 8,
   "currentCommit": null,
   "completedPhases": [
-    "structuring"
+    "structuring",
+    "optimization"
   ],
   "dataStatus": "synthesized",
   "temperatureEnforced": true,
@@ -25,8 +26,8 @@
     "sisyphusMode": true,
     "earlyStopEnabled": false,
     "baselineScore": 0.4,
-    "bestScore": 0.88,
-    "bestIteration": 5,
+    "bestScore": 0.94,
+    "bestIteration": 8,
     "scoreHistory": [
       0.4,
       0.42,
@@ -35,14 +36,16 @@
       0.42,
       0.88,
       0.86,
-      0.88
+      0.88,
+      0.94
     ],
     "valScoreHistory": [
       0.36666666666666664,
       0.333,
       0.333,
       0.9333333333333333,
-      0.9333333333333333
+      0.9333333333333333,
+      0.9666666666666667
     ],
     "targetAccuracy": 0.918,
     "originalTargetAccuracy": null,
@@ -62,10 +65,10 @@
       "epochStartIteration": 4,
       "pendingSaturation": false
     },
-    "cumulativeTokens": 519363
+    "cumulativeTokens": 626390
   },
   "createdAt": "2026-05-05T03:31:18Z",
-  "updatedAt": "2026-05-06T07:17:32Z",
+  "updatedAt": "2026-05-06T12:41:43Z",
   "evaluationMode": "data-eval",
   "wisdomRecuratedAt": 3,
   "redesignContext": {
@@ -81,5 +84,24 @@
       "train": "0.88",
       "val": "0.933"
     }
+  },
+  "completionContext": {
+    "finalIteration": "8",
+    "finalAccuracy": {
+      "train": "0.940",
+      "val": "0.967"
+    },
+    "targetAccuracy": "0.918",
+    "completedAt": "2026-05-06T12:41:43Z",
+    "v0Baseline": {
+      "train": "0.400",
+      "val": "0.367"
+    },
+    "totalGain": {
+      "train": "+0.540",
+      "val": "+0.600"
+    },
+    "structuralChange": "Added `rerank_results` node (LLM cross-encoder, Haiku 4.5) at iter 5 \u2014 escapes the multiplicative-multiplier ceiling that 4 prior iterations of constant-multiplier tuning could not break through.",
+    "bestCommit": "<resolve at commit time>"
   }
 }

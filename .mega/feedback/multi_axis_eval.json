@@ -9,12 +9,12 @@
       "value": 52023
     },
     "accuracy": {
-      "iteration": 5,
-      "value": 0.88
+      "iteration": 8,
+      "value": 0.94
     },
     "qualitative_score": {
-      "iteration": 7,
-      "value": 0.885
+      "iteration": 8,
+      "value": 0.925
     }
   },
   "iterations": [
@@ -110,6 +110,18 @@
         "token_usage": 104599,
         "accuracy": 0.88,
         "qualitative_score": 0.885
+      }
+    },
+    {
+      "iteration": 8,
+      "commits": [
+        "602659c"
+      ],
+      "axes": {
+        "latency": 1058.6478134199997,
+        "token_usage": 107027,
+        "accuracy": 0.94,
+        "qualitative_score": 0.925
       }
     }
   ]
