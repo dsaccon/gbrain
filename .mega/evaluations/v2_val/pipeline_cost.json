@@ -1,0 +1,7 @@
+{
+  "model": "text-embedding-3-large",
+  "total_input_tokens": 29115,
+  "total_output_tokens": 1836,
+  "total_tokens": 30951,
+  "total_cost_usd": 0.03360135
+}

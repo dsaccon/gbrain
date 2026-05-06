@@ -1,0 +1,119 @@
+{
+  "case_id": "0005",
+  "case_input": {
+    "query": "what the soft delete migration adds to the pages table and how purge TTL works",
+    "category": "compiled_truth",
+    "difficulty": "hard"
+  },
+  "expected": [
+    "originals/soft-delete-design"
+  ],
+  "actual": "originals/soft-delete-design",
+  "actual_top5": [
+    "originals/soft-delete-design",
+    "concepts/destructive-guard",
+    "originals/soft-delete-design"
+  ],
+  "correct": true,
+  "total_latency_ms": 6925.979298999999,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 797,
+        "output": 67
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 311,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 13.227736000000732,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 81.11900100000639,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 1.0,
+    "D1": 1.0,
+    "D2": 1.0,
+    "compiled_truth_top1": 1
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The directly relevant slug `originals/soft-delete-design` appears at position 1 with a high score, no bulk pages are present in the results, and the curated essay ranks above all other results.",
+  "bridge_error": null
+}

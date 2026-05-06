@@ -1,0 +1,119 @@
+{
+  "case_id": "0026",
+  "case_input": {
+    "query": "how claw-test verifies doctor status ok",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "concepts/claw-test-doctor-verify"
+  ],
+  "actual": "wintermute/chat/session-2025-02-01-u",
+  "actual_top5": [
+    "wintermute/chat/session-2025-02-01-u",
+    "concepts/claw-test-doctor-verify",
+    "concepts/claw-test-doctor-verify"
+  ],
+  "correct": false,
+  "total_latency_ms": 6853.457255999994,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 790,
+        "output": 61
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 115,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.970131999987643,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 80.95931099998415,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant slug `concepts/claw-test-doctor-verify` appears in positions 2-3 (top-3), but the bulk chat slug `wintermute/chat/session-2025-02-01-u` ranks above it at position 1, triggering the 0.5 penalty for D1 and a 0 for D2.",
+  "bridge_error": null
+}

@@ -5,7 +5,7 @@
   "baseBranch": "master",
   "branch": "mega/1777951878",
   "currentPhase": "optimization",
-  "currentIteration": 1,
+  "currentIteration": 2,
   "currentCommit": null,
   "completedPhases": [
     "structuring"
@@ -29,10 +29,12 @@
     "bestIteration": 1,
     "scoreHistory": [
       0.4,
-      0.42
+      0.42,
+      0.4
     ],
     "valScoreHistory": [
-      0.36666666666666664
+      0.36666666666666664,
+      0.333
     ],
     "targetAccuracy": 0.918,
     "originalTargetAccuracy": null,
@@ -52,9 +54,9 @@
       "epochStartIteration": 0,
       "pendingSaturation": false
     },
-    "cumulativeTokens": 52023
+    "cumulativeTokens": 104056
   },
   "createdAt": "2026-05-05T03:31:18Z",
-  "updatedAt": "2026-05-06T04:58:54Z",
+  "updatedAt": "2026-05-06T05:16:41Z",
   "evaluationMode": "data-eval"
 }

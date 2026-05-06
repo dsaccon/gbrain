@@ -1,0 +1,78 @@
+{
+  "iteration": 2,
+  "timestamp": "2026-05-06T05:15:54Z",
+  "performance": {
+    "train_accuracy": 0.4,
+    "val_accuracy": 0.3333333333333333,
+    "train_delta": -0.019999999999999962,
+    "val_delta": -0.033333333333333326,
+    "delta_vs_best": {
+      "train": -0.019999999999999962,
+      "val": -0.033333333333333326
+    },
+    "delta_vs_v0": {
+      "train": 0.0,
+      "val": -0.033333333333333326
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 0,
+    "epoch_seed": 0,
+    "is_epoch_boundary": false
+  },
+  "strategy": [
+    "Bigger curated boost magnitudes to overcome the swamp (originals/ 2.0\u21923.5, concepts/ 1.6\u21922.5, writing/ 1.8\u21923.0, essays/ 1.8\u21923.0).",
+    "Kept bulk-source factors unchanged per cheat_map MUST NOT."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": null,
+    "degraded_axis": null,
+    "decision": "skip",
+    "reason": "iteration < 3 \u2014 not enough history"
+  },
+  "prioritized_fixes": [
+    {
+      "id": "iter2-fix1",
+      "tag": "failure",
+      "type": "code_fix",
+      "target_nodes": [
+        "search_keyword",
+        "search_vector"
+      ],
+      "description": "Larger curated-tier magnitude bump on DEFAULT_SOURCE_BOOSTS: originals/ 2.0\u21923.5, concepts/ 1.6\u21922.5, writing/ 1.8\u21923.0, essays/ 1.8\u21923.0.",
+      "effect": "train -0.020 (0.420 \u2192 0.400), val -0.034 vs v0 baseline (0.367 \u2192 0.333). Within Wilson tolerance (0.131 train) so no auto-revert, but val regressed below v0 baseline. Per-case: 0 fail\u2192pass, 1 pass\u2192fail (case 0029: top1 shifted within-curated from concepts/ to originals/ unfavorably). Conclusion: tuning DEFAULT_SOURCE_BOOSTS magnitudes alone is the WRONG lever. Inspecting top-5 of all failures shows wintermute/chat/* at position 1 of 22/30 failures with concepts/ or essays/ at position 2 \u2014 wintermute/chat/* is unmapped (factor 1.0); openclaw/chat/ is mapped at 0.5. The data ships under wintermute/, the source-boost map still says openclaw/. This is a config/data alignment bug, not a tuning aggression problem.",
+      "wisdom_source": null,
+      "cross_axis_source": null
+    }
+  ],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 48956,
+    "total_output_tokens": 3077,
+    "total_tokens": 52033,
+    "cost_usd": 0.056138640000000004,
+    "delta_vs_best": {
+      "tokens": 10,
+      "cost_usd": 3.5390000000010136e-05
+    },
+    "delta_vs_v0": {
+      "tokens": 5,
+      "cost_usd": 1.526000000000305e-05
+    }
+  },
+  "latency": {
+    "total_avg_ms": 118.70569347999918,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 13.547118940001,
+      "search_vector": 105.15857453999818,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0
+    },
+    "delta_vs_prev": 22.069991720003614,
+    "delta_vs_best": 22.069991720003614,
+    "delta_vs_v0": -24.294565100004746
+  }
+}
