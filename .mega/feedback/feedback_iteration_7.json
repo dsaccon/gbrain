@@ -1,0 +1,78 @@
+{
+  "iteration": 7,
+  "timestamp": "2026-05-06T07:17:32Z",
+  "performance": {
+    "train_accuracy": 0.88,
+    "val_accuracy": null,
+    "train_delta": 0.020000000000000018,
+    "val_delta": null,
+    "delta_vs_best": {
+      "train": 0.0,
+      "val": null
+    },
+    "delta_vs_v0": {
+      "train": 0.48,
+      "val": null
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 1,
+    "epoch_seed": 1,
+    "is_epoch_boundary": false
+  },
+  "strategy": [
+    "Tighten TEMPORAL_PATTERNS in autoDetectDetail to only match true temporal contexts (when did/was/were/etc).",
+    "Bare \\bwhen\\b was bypassing rerank for queries like 'when does gbrain suggest Supabase' that aren't actually about timestamps."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": 5,
+    "degraded_axis": "qualitative_score",
+    "decision": "skip",
+    "reason": "Cross-axis candidate iter 5 is the rerank redesign already in scope."
+  },
+  "prioritized_fixes": [
+    {
+      "id": "iter7-fix1",
+      "tag": "success",
+      "type": "code_fix",
+      "target_nodes": [
+        "query_expansion"
+      ],
+      "description": "Narrow TEMPORAL_PATTERNS bare \\bwhen\\b regex in src/core/search/intent.ts to require a temporal verb anchor (when did/was/were/had/happened/started/launched/met/etc).",
+      "effect": "train 0.86 \u2192 0.88 (+0.020). 1 fail\u2192pass (case 0002 \u2014 'when does gbrain suggest Supabase over PGLite'), 0 regressions. D1 0.92 \u2192 0.93, D2 stays at 0.84. ct_top1=1.0, he_leak=0.0. Effect cleanly attributable: case 0002's auto-detected detail flipped from 'high' (temporal bypass) to general (rerank ran), so the curated concepts/ slug got reordered to position 1.",
+      "wisdom_source": null,
+      "cross_axis_source": null
+    }
+  ],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 98450,
+    "total_output_tokens": 6149,
+    "total_tokens": 104599,
+    "cost_usd": 0.12097872,
+    "delta_vs_best": {
+      "tokens": 1265,
+      "cost_usd": 0.001577519999999999
+    },
+    "delta_vs_v0": {
+      "tokens": 52571,
+      "cost_usd": 0.06485534
+    }
+  },
+  "latency": {
+    "total_avg_ms": 1101.8551447600046,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 13.914313820002445,
+      "search_vector": 107.02253399999914,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0,
+      "rerank_results": 980.918296940003
+    },
+    "delta_vs_prev": 159.51539834000346,
+    "delta_vs_best": -130.10460711998985,
+    "delta_vs_v0": 958.8548861800007
+  }
+}

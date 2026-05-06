@@ -13,8 +13,8 @@
       "value": 0.88
     },
     "qualitative_score": {
-      "iteration": 5,
-      "value": 0.88
+      "iteration": 7,
+      "value": 0.885
     }
   },
   "iterations": [
@@ -98,6 +98,18 @@
         "token_usage": 103311,
         "accuracy": 0.86,
         "qualitative_score": 0.87
+      }
+    },
+    {
+      "iteration": 7,
+      "commits": [
+        "0c67312"
+      ],
+      "axes": {
+        "latency": 1101.8551447600046,
+        "token_usage": 104599,
+        "accuracy": 0.88,
+        "qualitative_score": 0.885
       }
     }
   ]
