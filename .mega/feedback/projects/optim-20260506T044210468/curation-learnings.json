@@ -1,0 +1,200 @@
+{
+  "project_id": "optim-20260506T044210468",
+  "sessions": {
+    "optim-20260506T044210468-20260506T044258225": {
+      "attributions": [
+        {
+          "wisdom_ref": "W14",
+          "contributed": "ambient",
+          "item_lift": 0.02,
+          "item_savings": 0.0,
+          "step_rating": 2,
+          "reason": "iter1-fix1 (success) tuned the source-boost map's curated/bulk multipliers. W14 (hybrid-search-infrastructure-setup) is general infra setup; same retrieval-stage class but mechanism differs from per-prefix multiplier tuning.",
+          "recommendation": "Add a wisdom about per-prefix source weighting on top of generic hybrid-search setup; today the path from setup → magnitude tuning is implicit.",
+          "update": ""
+        },
+        {
+          "wisdom_ref": "W17",
+          "contributed": "direct",
+          "item_lift": 0.02,
+          "item_savings": 0.0,
+          "step_rating": 3,
+          "reason": "iter1-fix1 (success) and iter3-fix1 (unchanged) edited DEFAULT_SOURCE_BOOSTS — exactly the metadata/attribute filtering + hybrid-search config the wisdom describes. iter1 lifted train +0.02; iter3 was a config alignment add (wintermute/chat/=0.5) that registered correctly but couldn't overcome adversarial keyword density.",
+          "recommendation": "Wisdom should call out that constant-multiplier config tuning has a hard ceiling under adversarial keyword density. Pair with cross-encoder rerank wisdom as the structural escape hatch.",
+          "update": ""
+        }
+      ],
+      "outcome": {
+        "pred_lift": 0.0,
+        "actual_lift": 0.02,
+        "pred_savings": 0.0,
+        "actual_savings": 0.0
+      },
+      "curation_feedback": {
+        "workflow_verdict": "partial",
+        "workflow_review": "Curation pre-loaded the right structural escape (cross-encoder rerank, W25/W33/W34/W36/W38) but the agent first exhausted constant-multiplier source-boost tuning across iters 1-3 before the redesign-track surfaced. Of 9 served wisdoms, only 2 (W14, W17) matched the actually-applied fixes; the cross-encoder wisdoms were 'served but not yet applied' until session 3.",
+        "suggested_curation": [
+          {
+            "target_stage": "implementation",
+            "description": "Tune per-prefix source-boost multipliers on the keyword + vector retrieval paths. Mention the adversarial-keyword-density ceiling explicitly.",
+            "used_wisdoms": ["W14", "W17"]
+          },
+          {
+            "target_stage": "diagnosis",
+            "description": "Diagnose when constant-multiplier tuning is exhausted (signal: zero net flips across 2 iterations of magnitude tuning) and pivot to a structural change.",
+            "used_wisdoms": ["rec-1"]
+          }
+        ],
+        "recommended_skills": [
+          {
+            "id": "rec-1",
+            "description": "Detection rubric for constant-multiplier-ceiling failure: when tuning a single multiplicative factor on a search ranker hits a plateau across 2-3 attempts, recognize that the underlying signal is bounded by raw lexical density (or analogous data property) and pivot to a structural change rather than continuing to tune the multiplier.",
+            "context": "Iters 1-3 spent tuning DEFAULT_SOURCE_BOOSTS magnitudes (1.5→2.0→3.5→revert) and adding new entries (wintermute/chat/=0.5). All three converged at the same train ceiling (~0.42) because the synthesized chat distractors had ~9× keyword repetition that no magnitude could overcome. The ceiling was implicit, not surfaced by the served wisdom.",
+            "expected_effect": "Save 2-3 wasted iterations on doomed magnitude tuning. Earlier pivot to redesign would have hit the 0.94 train accuracy at iter 2-3 instead of iter 8."
+          }
+        ]
+      }
+    },
+    "optim-20260506T044210468-20260506T053728698": {
+      "attributions": [
+        {
+          "wisdom_ref": "W7",
+          "contributed": "direct",
+          "item_lift": 0.0,
+          "item_savings": 0.0,
+          "step_rating": 2,
+          "reason": "iter4-fix1 (unchanged) tuned the RRF cosine blend (0.7/0.3 → 0.4/0.6) and COMPILED_TRUTH_BOOST (2.0 → 3.0) — directly the rank-fusion mechanism the wisdom describes. The fix was on-stage and on-mechanism, but didn't help: the synthesized chat distractor body verbatim-contains the query, producing high cosine similarity too.",
+          "recommendation": "Wisdom should warn that vector-blend rebalancing also fails when distractors are semantically near the query (not just lexically dense).",
+          "update": ""
+        },
+        {
+          "wisdom_ref": "W4",
+          "contributed": "ambient",
+          "item_lift": 0.0,
+          "item_savings": 0.0,
+          "step_rating": 1,
+          "reason": "iter4 ambient — cross-encoder wisdom served but not applied this session.",
+          "recommendation": "Same as session 1: surface the ceiling diagnostic earlier so the cross-encoder pivot fires before more multiplier tuning.",
+          "update": ""
+        }
+      ],
+      "outcome": {
+        "pred_lift": 0.0,
+        "actual_lift": 0.0,
+        "pred_savings": 0.0,
+        "actual_savings": 0.0
+      },
+      "curation_feedback": {
+        "workflow_verdict": "ineffective",
+        "workflow_review": "Re-curation served 19 wisdoms after iter 3 stagnation, including specific guidance about RRF blend tuning (W7) and Optuna hyperparameter optimization (W40/W42/W44). The agent applied the RRF blend tuning (iter4-fix1, W7 direct) and it produced zero lift on the same adversarial-density data the magnitude tuning had failed against. The session's served wisdoms didn't contain a clear pivot signal to the structural change.",
+        "suggested_curation": [
+          {
+            "target_stage": "implementation",
+            "description": "RRF blend ratio + compiled-truth-boost retuning on the rerank stage.",
+            "used_wisdoms": ["W7"]
+          },
+          {
+            "target_stage": "diagnosis",
+            "description": "Recognize that BOTH lexical and semantic paths are dominated by an adversarial distractor and pivot to joint-scoring (cross-encoder) rather than re-tuning the same independent-score blend.",
+            "used_wisdoms": ["rec-1"]
+          }
+        ],
+        "recommended_skills": [
+          {
+            "id": "rec-1",
+            "description": "Joint-scoring vs independent-scoring decision rubric: when independent (keyword × source-factor) AND (cosine × source-factor) both place the same distractor at rank 1, the pipeline cannot recover via fusion-blend tuning — the distractor wins on each modality before fusion. Cross-encoder rerank that scores (query, document) pairs jointly is the structural escape.",
+            "context": "Iter 4 tuned the cosine blend ratio (0.7/0.3 → 0.4/0.6) and compiled-truth boost (2.0 → 3.0) under the assumption that more vector-path weight would help. It didn't, because the synthesized chat distractor body literally contains the query phrases verbatim — so its embedding is also near the query embedding. Both modalities agreed on the wrong rank, and fusion couldn't unrank.",
+            "expected_effect": "Skip the iter-4 RRF retuning attempt and go directly to the cross-encoder redesign. Net savings: 1 iteration."
+          }
+        ]
+      }
+    },
+    "optim-20260506T044210468-20260506T060346236": {
+      "attributions": [
+        {
+          "wisdom_ref": "W19",
+          "contributed": "direct",
+          "item_lift": 0.46,
+          "item_savings": 0.0,
+          "step_rating": 5,
+          "reason": "iter5-redesign (success, +0.46 train) added a cross-encoder rerank node via Claude Haiku 4.5 — the joint-scoring escape the wisdom describes (Batched inference + cross-encoder loading). W19's stage (preparation step-1) and topic (cross-encoder model deployment) match the redesign exactly. Redesign also relied on W27 (TypeScript Migration) for Bun-side wiring patterns.",
+          "recommendation": "Promote this wisdom as the canonical 'how to add cross-encoder rerank to a hybrid pipeline' reference. Add a section about Anthropic Haiku 4.5 as a low-cost cross-encoder-via-LLM substitute (vs. ONNX-deployed BAAI/bge-reranker).",
+          "update": ""
+        },
+        {
+          "wisdom_ref": "W22",
+          "contributed": "direct",
+          "item_lift": 0.46,
+          "item_savings": 0.0,
+          "step_rating": 4,
+          "reason": "iter5-redesign and iter6-fix1 both implement the joint-scoring path that this RAG Quality Evaluation wisdom recommends. iter5 added the rerank stage; iter6 enforced score-monotonicity on fall-through paths so the downstream eval judge keys on rank, not residual upstream scores.",
+          "recommendation": "Wisdom should explicitly call out that downstream consumers (LLM judges, deterministic monotonicity checks) read the score field as a rank signal — re-assignment is required on every return path, not just the success path.",
+          "update": ""
+        },
+        {
+          "wisdom_ref": "W4",
+          "contributed": "ambient",
+          "item_lift": 0.06,
+          "item_savings": 0.0,
+          "step_rating": 3,
+          "reason": "Performance verification + validation. iter6-fix1 (bug-fix on rerank monotonicity) and iter8-fix1 (decouple include-prefixes from temporal-bypass) were guided by reading the v5 traces; the wisdom's general 'measure before/after, iterate' framing aligned. Ambient because the bug-detection mechanism was per-trace inspection, not the wisdom's specific verification recipe.",
+          "recommendation": "Add 'always re-inspect failure traces after a structural change — what looked unchanged at the summary level may have hidden per-case wins/losses' as a concrete sub-step.",
+          "update": ""
+        }
+      ],
+      "outcome": {
+        "pred_lift": 0.5,
+        "actual_lift": 0.54,
+        "pred_savings": 0.0,
+        "actual_savings": -0.5
+      },
+      "curation_feedback": {
+        "workflow_verdict": "effective",
+        "workflow_review": "Re-curation after iter 4 stagnation served 15 wisdoms covering cross-encoder loading (W19, W27, W29), joint-scoring (W22), and validation/eval (W2, W4, W21, W23, W25). The redesign agent (iter 5) directly translated W19 + W22 into a working rerank_results node that lifted train 0.42 → 0.88 in a single structural change. Subsequent fixes (iter 6 monotonicity, iter 7 temporal pattern, iter 8 include-prefix decouple) were all bug-fixes / refinements on the new architecture, supported ambiently by the verification wisdoms.",
+        "suggested_curation": [
+          {
+            "target_stage": "preparation",
+            "description": "Cross-encoder model selection and loading. For TypeScript/Bun pipelines, prefer Claude Haiku 4.5 via Anthropic SDK over ONNX-Runtime for lowest implementation friction and zero deployment overhead — at the cost of ~10s/query latency.",
+            "used_wisdoms": ["W19", "W27", "W29"]
+          },
+          {
+            "target_stage": "implementation",
+            "description": "Wire the reranker after dedup. Reserve top-K=10. Bypass when detail==='high' (temporal queries). Apply rank-position-driven score reassignment on EVERY return path including LLM-call fall-through, so downstream consumers read score as a rank signal.",
+            "used_wisdoms": ["W22"]
+          },
+          {
+            "target_stage": "verification",
+            "description": "Validate ranking improvement. Run train + val. Inspect per-case traces for top-5 distribution. Watch for asymmetries between summary and per-case (e.g. summary score_monotonic_rate=1.0 but per-case fail-counts > 0).",
+            "used_wisdoms": ["W2", "W4", "W21", "W23"]
+          },
+          {
+            "target_stage": "implementation",
+            "description": "Decouple per-category dispatch flags. include_slug_prefixes (opt-in for excluded namespaces) and detail=high (temporal-bypass disables source-boost AND rerank) are independent mechanisms — never bundle them in a single category dispatch.",
+            "used_wisdoms": ["rec-1"]
+          },
+          {
+            "target_stage": "implementation",
+            "description": "Auto-intent regex narrowing. Bare \\bwhen\\b classifies process-questions ('when does X suggest Y') as temporal and bypasses rerank. Anchor temporal patterns to past-tense verb forms (when did/was/were/had/happened/started/launched/met).",
+            "used_wisdoms": ["rec-2"]
+          }
+        ],
+        "recommended_skills": [
+          {
+            "id": "rec-1",
+            "description": "Decoupling rule for category-dispatch options in retrieval pipelines: each user-facing flag (e.g. include_excluded_prefixes, temporal_bypass, all_chunks_mode) corresponds to ONE pipeline mechanism. Never bundle two mechanisms behind a single category flag — bundling silently disables half the pipeline for users who only wanted the other half.",
+            "context": "iter8-fix1: hard_exclude_bypass category in .mega/bridge set both detail=high AND include_slug_prefixes=HARD_EXCLUDE_PREFIXES. detail=high also disables source-boost AND bypasses rerank. So users who wanted to opt test/archive/* INTO results were silently getting the temporal-bypass too, and the rerank that would have surfaced the curated answer didn't fire. Decoupling lifted train +0.06 in one fix.",
+            "expected_effect": "Catch silent-dispatch-bundling bugs before they become production failures. Especially relevant for any pipeline with per-category options that compose user-mode flags."
+          },
+          {
+            "id": "rec-2",
+            "description": "Intent-classifier regex tightening: bare token regexes (e.g. \\bwhen\\b matching ANY 'when') generate false-positive intent matches for queries that are syntactically temporal but semantically procedural ('when does X work', 'when should I upgrade'). Anchor to past-tense verb forms or temporal noun phrases (last week, history of, X happened) to keep recall high while reducing precision drag.",
+            "context": "iter7-fix1: the autoDetectDetail's TEMPORAL_PATTERNS included a bare \\bwhen\\b that flipped 'when does gbrain suggest Supabase' to detail=high → rerank bypass → bulk wins. Narrowing to require a past-tense verb anchor flipped 1 case fail→pass.",
+            "expected_effect": "Reduce auto-intent-detection over-classification. Earlier discovery of process-vs-temporal ambiguity in rule-based intent classifiers."
+          }
+        ]
+      }
+    }
+  },
+  "factual_trajectory": "Project optim-20260506T044210468 ran 8 optimization iterations against gbrain's hybrid_query workflow (keyword + dense vector + RRF fusion + source-aware re-ranking + Haiku query expansion). v0 baseline: train=0.40, val=0.367. Target (auto-calibrated, val-anchored): 0.918. Iters 1-4 attempted constant-multiplier tuning on the existing 8-node graph: source-boost magnitudes (iter 1: success +0.02, iter 2: failure regression, iter 3: alignment-add unchanged), then RRF blend ratio + compiled-truth boost (iter 4: unchanged). All four iterations converged at train accuracy 0.40-0.42 because the synthesized chat distractors contained ~9× verbatim repetition of query terms, producing both high ts_rank AND high cosine similarity that no constant-multiplier could overcome. Stagnation triggered at iter 3 (INCREMENTAL verdict — re-curate and continue) and again at iter 4 (REDESIGN verdict — structural change required). Iter 5 redesign added a 9th node `rerank_results` (Claude Haiku 4.5 cross-encoder, post-dedup, top-K=10 joint scoring of query-document pairs) bypassed only when detail='high'. Single change: train 0.42 → 0.88 (+0.46), val 0.367 → 0.933 (+0.566), exceeding the 0.918 target on val. Iters 6-8 were targeted bug-fixes on the redesign: iter 6 added enforceMonotonicScores to all 5 rerank fall-through paths (so the LLM judge correctly resolves rank from score even when the LLM rerank silently returns unchanged); iter 7 narrowed the bare \\bwhen\\b TEMPORAL regex to require a past-tense verb anchor (so 'when does X suggest Y' process-questions don't get auto-classified as temporal and bypass rerank); iter 8 decoupled `include_slug_prefixes` from `detail=high` in the bridge's hard_exclude_bypass dispatch (so opt-in test/archive/* requests still run through rerank). Final: train 0.94, val 0.967 — both axes exceed target.",
+  "recommended_trajectory": "For a future similar project (hybrid retrieval + adversarial-density distractors), order: (1) Skip constant-multiplier tuning on per-prefix source factors and on the RRF cosine-blend ratio when the failure mode is 'distractor wins position 1 by exactly one rank under high keyword AND semantic density' — the multiplier ceiling is bounded by the raw signal differential, and 2-3 iterations of magnitude tuning will not break it. (2) Go directly to a structural change: add a cross-encoder rerank node after dedup. For TypeScript/Bun pipelines, Claude Haiku 4.5 via Anthropic SDK is the lowest-friction implementation (single LLM call per query, ~10s wall-clock, no model-deployment infrastructure). For higher-throughput needs, ONNX-Runtime with BAAI/bge-reranker-base is the next tier. (3) On every return path of the rerank function (including LLM-call fall-through, empty result, no-API-key skip), re-assign scores as ceiling - i*step so downstream judge prompts and deterministic monotonicity checks read score as a rank signal. (4) Bypass rerank ONLY for genuinely temporal queries; tighten any \\bwhen\\b-style regex to require a past-tense verb anchor. (5) Keep per-category dispatch flags decoupled: include-prefixes and temporal-bypass are independent mechanisms, never bundle them. (6) Verify with both train and val at every structural change; inspect per-case traces (not just summary aggregates) to catch asymmetries like 'summary monotonic_rate=1.0 but per-case fail-counts > 0'."
+}
