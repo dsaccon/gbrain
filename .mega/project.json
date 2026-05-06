@@ -4,8 +4,8 @@
   "projectRoot": "/home/ubuntu/gbrain",
   "baseBranch": "master",
   "branch": "mega/1777951878",
-  "currentPhase": "optimization",
-  "currentIteration": 3,
+  "currentPhase": "redesign",
+  "currentIteration": 4,
   "currentCommit": null,
   "completedPhases": [
     "structuring"
@@ -31,10 +31,12 @@
       0.4,
       0.42,
       0.4,
+      0.42,
       0.42
     ],
     "valScoreHistory": [
       0.36666666666666664,
+      0.333,
       0.333
     ],
     "targetAccuracy": 0.918,
@@ -50,15 +52,15 @@
       "accuracy": "Auto-calibrated. v0_val_accuracy=0.367 (n=30), train_accuracy=0.40 (n=50). Fixability per scientist-high: 29/30 train failures are code_fixable on src/core/search/source-boost.ts (single tuning surface), 1/30 data_quality (test/fixtures hard-excluded). high_fixable_share=29/50=0.58, theoretical_ceiling=0.367 + 0.58*0.95 = 0.918 (under 0.98 cap). Resource: maxIterations=10, no discount. ambitious_target=max(0.918, 0.367+0.15)=0.918. Tolerance=0.163 from Wilson 95% CI half-width at N=30, p=0.367."
     },
     "seedEpoch": {
-      "currentEpoch": 0,
-      "currentSeed": 0,
-      "epochStartIteration": 0,
+      "currentEpoch": 1,
+      "currentSeed": 1,
+      "epochStartIteration": 4,
       "pendingSaturation": false
     },
-    "cumulativeTokens": 156089
+    "cumulativeTokens": 208119
   },
   "createdAt": "2026-05-05T03:31:18Z",
-  "updatedAt": "2026-05-06T05:40:35Z",
+  "updatedAt": "2026-05-06T05:57:56Z",
   "evaluationMode": "data-eval",
   "wisdomRecuratedAt": 3
 }

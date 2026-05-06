@@ -1,0 +1,78 @@
+{
+  "iteration": 4,
+  "timestamp": "2026-05-06T05:57:14Z",
+  "performance": {
+    "train_accuracy": 0.42,
+    "val_accuracy": 0.3333333333333333,
+    "train_delta": 0.0,
+    "val_delta": 0.0003333333333332966,
+    "delta_vs_best": {
+      "train": 0.0,
+      "val": -0.03366666666666668
+    },
+    "delta_vs_v0": {
+      "train": 0.019999999999999962,
+      "val": -0.03366666666666668
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 1,
+    "epoch_seed": 1,
+    "is_epoch_boundary": true
+  },
+  "strategy": [
+    "Vector-path emphasis: shift cosine blend ratio 0.7/0.3 \u2192 0.4/0.6.",
+    "Compiled-truth lift: COMPILED_TRUTH_BOOST 2.0 \u2192 3.0.",
+    "Both target the position-1 reranking issue via a different lever (vector + page-summary chunk) rather than source-boost magnitude (exhausted)."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": 1,
+    "degraded_axis": "latency",
+    "decision": "skip",
+    "reason": "Cross-axis candidate iter 1's fix was iter1-fix1 (curated tier 2.0/1.6/1.8/1.8); already in scope after iter 3 revert."
+  },
+  "prioritized_fixes": [
+    {
+      "id": "iter4-fix1",
+      "tag": "unchanged",
+      "type": "code_fix",
+      "target_nodes": [
+        "rrf_fusion"
+      ],
+      "description": "Two parameter tunings in src/core/search/hybrid.ts. (1) Cosine blend ratio 0.7*rrf + 0.3*cosine \u2192 0.4*rrf + 0.6*cosine. (2) COMPILED_TRUTH_BOOST 2.0 \u2192 3.0. Updated test fixtures + JSDoc.",
+      "effect": "train accuracy unchanged (0.420), val 0.333 (vs v0=0.367, -0.034). D1 nudged up (0.660\u21920.670) and qualitative_score +0.005, but no cases crossed the pass threshold. Per-case top-5 distributions identical to v3. Conclusion: even shifting weight to vector path doesn't escape the floor. The synthesized chat distractors with 9\u00d7 keyword repetition produce HIGH cosine similarity too (the chat body literally contains query phrases verbatim, so its embedding is near the query's). Vector path also loses on this adversarial data. Realistic ceiling at this synthesized data is ~0.42 \u2014 the calibrated 0.918 target is unreachable without cross-encoder rerank or fundamentally different retrieval architecture.",
+      "wisdom_source": null,
+      "cross_axis_source": null
+    }
+  ],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 48954,
+    "total_output_tokens": 3076,
+    "total_tokens": 52030,
+    "cost_usd": 0.05613338,
+    "delta_vs_best": {
+      "tokens": 7,
+      "cost_usd": 3.013000000000321e-05
+    },
+    "delta_vs_v0": {
+      "tokens": 2,
+      "cost_usd": 9.999999999996123e-06
+    }
+  },
+  "latency": {
+    "total_avg_ms": 119.39334555999491,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 13.932350919992622,
+      "search_vector": 105.46099464000228,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0
+    },
+    "delta_vs_prev": -3.4125986200031946,
+    "delta_vs_best": 22.757643799999343,
+    "delta_vs_v0": -23.606913020009017
+  }
+}

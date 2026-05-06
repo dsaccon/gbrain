@@ -1,0 +1,74 @@
+[
+  {
+    "name": "query_expansion",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 25555,
+    "total_input_tokens": 23720,
+    "total_output_tokens": 1835,
+    "total_cost_usd": 0.032895,
+    "error_rate": 0.0
+  },
+  {
+    "name": "sanitize_query",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  },
+  {
+    "name": "sanitize_expansion_output",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  },
+  {
+    "name": "embed_query_variants",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 5396,
+    "total_input_tokens": 5396,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.00070148,
+    "error_rate": 0.0
+  },
+  {
+    "name": "search_keyword",
+    "avg_latency_ms": 13.459666700001435,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  },
+  {
+    "name": "search_vector",
+    "avg_latency_ms": 79.77286040000178,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  },
+  {
+    "name": "rrf_fusion",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  },
+  {
+    "name": "dedup_results",
+    "avg_latency_ms": 0.0,
+    "total_tokens": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_cost_usd": 0.0,
+    "error_rate": 0.0
+  }
+]
