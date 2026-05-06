@@ -15,11 +15,12 @@
 
 export const DEFAULT_SOURCE_BOOSTS: Record<string, number> = {
   // Curated, opinionated, high-signal — Garry's own writing
-  'originals/': 1.5,
+  'originals/': 2.0,
   // Reusable knowledge frameworks
-  'concepts/': 1.3,
+  'concepts/': 1.6,
   // Long-form essays / articles
-  'writing/': 1.4,
+  'writing/': 1.8,
+  'essays/': 1.8,
   // Entity pages
   'people/': 1.2,
   'companies/': 1.2,
