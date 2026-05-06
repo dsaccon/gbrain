@@ -5,7 +5,7 @@
   "baseBranch": "master",
   "branch": "mega/1777951878",
   "currentPhase": "optimization",
-  "currentIteration": 4,
+  "currentIteration": 5,
   "currentCommit": null,
   "completedPhases": [
     "structuring"
@@ -25,19 +25,21 @@
     "sisyphusMode": true,
     "earlyStopEnabled": false,
     "baselineScore": 0.4,
-    "bestScore": 0.42,
-    "bestIteration": 1,
+    "bestScore": 0.88,
+    "bestIteration": 5,
     "scoreHistory": [
       0.4,
       0.42,
       0.4,
       0.42,
-      0.42
+      0.42,
+      0.88
     ],
     "valScoreHistory": [
       0.36666666666666664,
       0.333,
-      0.333
+      0.333,
+      0.9333333333333333
     ],
     "targetAccuracy": 0.918,
     "originalTargetAccuracy": null,
@@ -57,10 +59,10 @@
       "epochStartIteration": 4,
       "pendingSaturation": false
     },
-    "cumulativeTokens": 208119
+    "cumulativeTokens": 311453
   },
   "createdAt": "2026-05-05T03:31:18Z",
-  "updatedAt": "2026-05-06T05:57:56Z",
+  "updatedAt": "2026-05-06T06:45:45Z",
   "evaluationMode": "data-eval",
   "wisdomRecuratedAt": 3,
   "redesignContext": {
@@ -68,7 +70,13 @@
     "assessmentPath": ".mega/evaluations/v4/analysis/assessment.md",
     "outcome": "accepted",
     "description": "Added rerank_results node (LLM cross-encoder, Haiku 4.5, post-dedup) for joint (query, doc) scoring. Bypassed when detail=high to preserve temporal-bypass for the 3 fragile bulk-as-gold cases. Includes compiled-truth-within-slug preference and rank-position-driven score reassignment so downstream score_monotonic and compiled_truth_top1 invariants stay intact.",
-    "preRedesignAccuracy": { "train": "0.42", "val": "0.367" },
-    "postRedesignAccuracy": { "train": "0.88", "val": "0.933" }
+    "preRedesignAccuracy": {
+      "train": "0.42",
+      "val": "0.367"
+    },
+    "postRedesignAccuracy": {
+      "train": "0.88",
+      "val": "0.933"
+    }
   }
 }

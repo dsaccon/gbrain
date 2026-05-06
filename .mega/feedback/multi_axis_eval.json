@@ -9,12 +9,12 @@
       "value": 52023
     },
     "accuracy": {
-      "iteration": 1,
-      "value": 0.42
+      "iteration": 5,
+      "value": 0.88
     },
     "qualitative_score": {
-      "iteration": 4,
-      "value": 0.525
+      "iteration": 5,
+      "value": 0.88
     }
   },
   "iterations": [
@@ -74,6 +74,18 @@
         "token_usage": 52030,
         "accuracy": 0.42,
         "qualitative_score": 0.525
+      }
+    },
+    {
+      "iteration": 5,
+      "commits": [
+        "bdeab78"
+      ],
+      "axes": {
+        "latency": 1231.9597518799944,
+        "token_usage": 103334,
+        "accuracy": 0.88,
+        "qualitative_score": 0.88
       }
     }
   ]
