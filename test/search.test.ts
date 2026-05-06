@@ -30,11 +30,11 @@ describe('rrfFusion', () => {
       makeResult({ slug: 'b', chunk_id: 2, chunk_text: 'bbb' }),
     ];
     const results = rrfFusion([list], 60);
-    // Top result should have score >= 1.0 (normalized to 1.0, then boosted 2.0x for compiled_truth)
-    expect(results[0].score).toBe(2.0); // 1.0 * 2.0 boost
+    // Top result should have score >= 1.0 (normalized to 1.0, then boosted 3.0x for compiled_truth)
+    expect(results[0].score).toBe(3.0); // 1.0 * 3.0 boost
   });
 
-  test('boosts compiled_truth chunks 2x over timeline', () => {
+  test('boosts compiled_truth chunks 3x over timeline', () => {
     const compiledChunk = makeResult({ slug: 'a', chunk_id: 1, chunk_source: 'compiled_truth', chunk_text: 'compiled text' });
     const timelineChunk = makeResult({ slug: 'b', chunk_id: 2, chunk_source: 'timeline', chunk_text: 'timeline text' });
 
@@ -44,7 +44,7 @@ describe('rrfFusion', () => {
     // Timeline was rank 0, compiled was rank 1
     // Timeline raw: 1/(60+0) = 0.01667, compiled raw: 1/(60+1) = 0.01639
     // Normalized: timeline = 1.0, compiled = 0.983
-    // Boosted: timeline = 1.0 * 1.0 = 1.0, compiled = 0.983 * 2.0 = 1.967
+    // Boosted: timeline = 1.0 * 1.0 = 1.0, compiled = 0.983 * 3.0 = 2.949
     // Compiled should now rank first
     expect(results[0].slug).toBe('a');
     expect(results[0].chunk_source).toBe('compiled_truth');

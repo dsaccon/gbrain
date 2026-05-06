@@ -5,8 +5,8 @@
  * Pipeline: keyword + vector → RRF fusion → normalize → boost → cosine re-score → dedup
  *
  * RRF score = sum(1 / (60 + rank_in_list))
- * Compiled truth boost: 2.0x for compiled_truth chunks after RRF normalization
- * Cosine re-score: blend 0.7*rrf + 0.3*cosine for query-specific ranking
+ * Compiled truth boost: 3.0x for compiled_truth chunks after RRF normalization
+ * Cosine re-score: blend 0.4*rrf + 0.6*cosine for query-specific ranking
  */
 
 import type { BrainEngine } from '../engine.ts';
@@ -18,7 +18,7 @@ import { autoDetectDetail } from './intent.ts';
 import { expandAnchors, hydrateChunks } from './two-pass.ts';
 
 const RRF_K = 60;
-const COMPILED_TRUTH_BOOST = 2.0;
+const COMPILED_TRUTH_BOOST = 3.0;
 /**
  * Backlink boost coefficient. Score is multiplied by (1 + BACKLINK_BOOST_COEF * log(1 + count)).
  * - 0 backlinks: factor = 1.0 (no boost).
@@ -328,7 +328,7 @@ async function cosineReScore(
 
     const cosine = cosineSimilarity(queryEmbedding, chunkEmb);
     const normRrf = maxRrf > 0 ? r.score / maxRrf : 0;
-    const blended = 0.7 * normRrf + 0.3 * cosine;
+    const blended = 0.4 * normRrf + 0.6 * cosine;
 
     if (DEBUG) {
       console.error(`[search-debug] ${r.slug}:${r.chunk_id} cosine=${cosine.toFixed(4)} norm_rrf=${normRrf.toFixed(4)} blended=${blended.toFixed(4)}`);

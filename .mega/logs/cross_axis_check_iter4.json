@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-05-06T05:41:36Z",
+  "current_iteration": 4,
+  "result": {
+    "candidates": [
+      {
+        "iteration": 1,
+        "commits": [
+          "409b571"
+        ],
+        "accuracy": 0.42,
+        "axis_improvements": {
+          "token_usage": 0.0,
+          "latency": 21.3,
+          "qualitative_score": 0.0
+        },
+        "best_axis": "latency"
+      }
+    ],
+    "current_axes": {
+      "token_usage": {
+        "value": 52033,
+        "delta_from_prev_pct": 0.0
+      },
+      "latency": {
+        "value": 122.80594417999811,
+        "delta_from_prev_pct": 3.5
+      },
+      "qualitative_score": {
+        "value": 0.52,
+        "delta_from_prev_pct": -4.0
+      }
+    },
+    "most_degraded_axis": "latency",
+    "filtering": {
+      "mean_accuracy": 0.41,
+      "candidates_after_filter": 1,
+      "candidates_total": 4
+    },
+    "details": "1 candidates available for cross-axis selection (accuracy >= mean 0.4100, excluding iter 3)"
+  }
+}
