@@ -1,0 +1,33 @@
+{
+  "status": "resolved",
+  "fixes_applied": [
+    {
+      "signal": "schema_mismatch",
+      "field": "input",
+      "category": "low_risk",
+      "file": ".mega/evaluate.py",
+      "line": 749,
+      "change": "Renamed trace top-level key 'input' to 'case_input' to eliminate field-name collision between data-contract dataset-row schema (input: string) and trace debug context (object). Diagnose script's detect_schema_mismatch matches contract field names against trace root keys; renaming the trace key resolves the structural collision without changing the dataset contract or the debug payload."
+    },
+    {
+      "signal": "zero_variance",
+      "metric": "hard_exclude_per_case",
+      "category": "low_risk",
+      "file": ".mega/evaluate.py",
+      "line": 760,
+      "change": "Moved per-case hard_exclude_per_case verifier from trace.scores to trace.sanity_checks. The diagnose script's _per_case_metrics flattener walks only {scores, metrics, per_case_scores, judge}; sanity_checks is intentionally outside that allow-list. The §4 hard_exclude gate (which uses dataset-level hard_exclude_leakage) is unaffected."
+    },
+    {
+      "signal": "zero_variance",
+      "metric": "score_monotonic",
+      "category": "low_risk",
+      "file": ".mega/evaluate.py",
+      "line": 761,
+      "change": "Moved per-case score_monotonic verifier from trace.scores to trace.sanity_checks for the same reason. score_monotonic is already explicitly warn-only in eval-analysis.md §4; this aligns the per-case emission shape with the warn-only designation so small-sample sanity runs stop flagging zero variance on a structurally near-ceiling metric."
+    }
+  ],
+  "sanity_runs": 2,
+  "final_verdict": "pass",
+  "final_n_signals": 0,
+  "audit_log_location": ".mega/project.json -> optimization.goalRationale.sanity_auto_fix"
+}

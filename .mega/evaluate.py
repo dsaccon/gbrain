@@ -746,7 +746,7 @@ def _write_trace(*, output_dir: Path, outcome: _CaseOutcome, row: dict) -> None:
 
     trace = {
         "case_id": outcome.case_id,
-        "input": {
+        "case_input": {
             "query": row["input"],
             "category": row["metadata"]["category"],
             "difficulty": row["metadata"]["difficulty"],
@@ -761,9 +761,11 @@ def _write_trace(*, output_dir: Path, outcome: _CaseOutcome, row: dict) -> None:
             "qualitative_score": outcome.pass_metrics["qualitative_score"],
             "D1": outcome.judge.get("D1"),
             "D2": outcome.judge.get("D2"),
+            "compiled_truth_top1": outcome.deterministic["compiled_truth_top1"],
+        },
+        "sanity_checks": {
             "hard_exclude_per_case": outcome.deterministic["hard_exclude_per_case"],
             "score_monotonic": outcome.deterministic["score_monotonic"],
-            "compiled_truth_top1": outcome.deterministic["compiled_truth_top1"],
         },
         "judge_reasoning": outcome.judge.get("reasoning", ""),
         "bridge_error": outcome.bridge.error,

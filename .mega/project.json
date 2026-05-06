@@ -4,10 +4,12 @@
   "projectRoot": "/home/ubuntu/gbrain",
   "baseBranch": "master",
   "branch": "mega/1777951878",
-  "currentPhase": "structuring",
+  "currentPhase": "optimization",
   "currentIteration": 0,
   "currentCommit": null,
-  "completedPhases": [],
+  "completedPhases": [
+    "structuring"
+  ],
   "dataStatus": "synthesized",
   "temperatureEnforced": true,
   "data": {
@@ -30,7 +32,37 @@
     "targetAccuracy": null,
     "originalTargetAccuracy": null,
     "targetObjective": null,
-    "goalRationale": null,
+    "goalRationale": {
+      "sanity_auto_fix": [
+        {
+          "signal": "schema_mismatch",
+          "field": "input",
+          "before": "trace.input = {query, category, difficulty} (object) collided with data-contract.fields.input.type='string' (dataset-row shape). Diagnose script's detect_schema_mismatch walks contract.fields and matches by name against trace root keys, producing a false-positive collision between dataset-row schema and trace debug context.",
+          "after": "Renamed trace key from 'input' to 'case_input' so it no longer collides with the contract's dataset-row 'input' field. Debug context preserved verbatim; only the key name changed.",
+          "file": ".mega/evaluate.py",
+          "line": 749,
+          "reason": "schema_mismatch was a structural false-positive caused by field-name reuse between dataset-row and trace-record schemas. Per agent doc rule: 'schema_mismatch | LOW-RISK | Edit data-contract.json field type OR evaluate.py extraction path so the contract matches observation.' Edited evaluate.py to eliminate the collision rather than mutating the contract, since the contract correctly describes the dataset rows."
+        },
+        {
+          "signal": "zero_variance",
+          "metric": "hard_exclude_per_case",
+          "before": "trace.scores.hard_exclude_per_case = 1 on 5/5 cases. Diagnose script flagged zero_variance because the diagnose script flattens 'scores' container for per-case metric extraction. hard_exclude_per_case is a per-case deterministic verifier (eval-analysis.md \u00a72), not a \u00a74 pass gate (the \u00a74 hard_exclude gate uses dataset-level hard_exclude_leakage). Sample-of-5 contained zero hard_exclude_bypass scenarios (only 3/50 in train), so all 5 trivially scored 1.0.",
+          "after": "Moved hard_exclude_per_case from trace.scores to trace.sanity_checks. Diagnose script's _per_case_metrics() walks {scores, metrics, per_case_scores, judge} only \u2014 sanity_checks is intentionally outside that allow-list so per-case sanity verifiers no longer trigger zero_variance on small samples. Aggregate hard_exclude_leakage (the \u00a74 gate) is unaffected; it continues to compute over all returned slugs.",
+          "file": ".mega/evaluate.py",
+          "line": 760,
+          "reason": "Per agent doc rule: 'zero_variance (single non-gate metric, NOT a Section 4 gate) | LOW-RISK | Demote to sanity-check.' hard_exclude_per_case is already a per-case verifier (not a gate); the trace shape change implements the demotion structurally so the diagnose detector stops flagging it on every small sample."
+        },
+        {
+          "signal": "zero_variance",
+          "metric": "score_monotonic",
+          "before": "trace.scores.score_monotonic = 1 on 5/5 cases. Already designated 'warn only' in eval-analysis.md \u00a74 (Sanity gate). Diagnose script flagged because per-case values were emitted under trace.scores, which the per_case_metrics flattener walks.",
+          "after": "Moved score_monotonic from trace.scores to trace.sanity_checks. Aggregate score_monotonic_rate at the summary level is preserved and continues to render in eval_report (already warn-only by \u00a74).",
+          "file": ".mega/evaluate.py",
+          "line": 761,
+          "reason": "Per agent doc rule: 'zero_variance (single non-gate metric, NOT a Section 4 gate) | LOW-RISK | Demote to sanity-check.' score_monotonic was already explicitly warn-only in \u00a74; relocating in the trace structure aligns the per-case emission shape with that designation so the variance detector treats it correctly."
+        }
+      ]
+    },
     "seedEpoch": {
       "currentEpoch": 0,
       "currentSeed": 0,
@@ -39,5 +71,5 @@
     }
   },
   "createdAt": "2026-05-05T03:31:18Z",
-  "updatedAt": "2026-05-05T04:00:29Z"
+  "updatedAt": "2026-05-06T04:21:58Z"
 }
