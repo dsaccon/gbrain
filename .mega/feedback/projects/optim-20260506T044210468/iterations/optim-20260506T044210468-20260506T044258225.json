@@ -1,0 +1,788 @@
+{
+  "session_id": "optim-20260506T044210468-20260506T044258225",
+  "gateway_session_id": "optim-20260506T044210468-20260506T044258225",
+  "skills_root": "/home/ubuntu/.local/share/mega-code/skills",
+  "skills": [
+    {
+      "name": "agenthub",
+      "path": "agenthub/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "ai-engineer",
+      "path": "ai-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "algolia-search",
+      "path": "algolia-search/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "azure-ai",
+      "path": "azure-ai/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "azure-search-documents-dotnet",
+      "path": "azure-search-documents-dotnet/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "azure-search-documents-py",
+      "path": "azure-search-documents-py/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "azure-search-documents-ts",
+      "path": "azure-search-documents-ts/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "chunking-strategy",
+      "path": "chunking-strategy/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "cloudflare-vectorize",
+      "path": "cloudflare-vectorize/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "cloudflare-workers-ai",
+      "path": "cloudflare-workers-ai/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "content-quality-auditor",
+      "path": "content-quality-auditor/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "convex-agents",
+      "path": "convex-agents/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "data-extractor",
+      "path": "data-extractor/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "embedding-strategies",
+      "path": "embedding-strategies/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "eval",
+      "path": "eval/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-core-workflow-a",
+      "path": "exa-core-workflow-a/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-core-workflow-b",
+      "path": "exa-core-workflow-b/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-known-pitfalls",
+      "path": "exa-known-pitfalls/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-policy-guardrails",
+      "path": "exa-policy-guardrails/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "exa-reference-architecture",
+      "path": "exa-reference-architecture/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "google-gemini-embeddings",
+      "path": "google-gemini-embeddings/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "hybrid-search-implementation",
+      "path": "hybrid-search-implementation/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "langchain-rag",
+      "path": "langchain-rag/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "langchain4j-rag-implementation-patterns",
+      "path": "langchain4j-rag-implementation-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "langchain4j-vector-stores-configuration",
+      "path": "langchain4j-vector-stores-configuration/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "llm-app-patterns",
+      "path": "llm-app-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "memory-lancedb-pro-openclaw",
+      "path": "memory-lancedb-pro-openclaw/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "meta-tags-optimizer",
+      "path": "meta-tags-optimizer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "mistral-core-workflow-b",
+      "path": "mistral-core-workflow-b/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "optimize-for-ai",
+      "path": "optimize-for-ai/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "perplexity-observability",
+      "path": "perplexity-observability/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-architect",
+      "path": "rag-architect/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-engineer",
+      "path": "rag-engineer/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rag-implementation",
+      "path": "rag-implementation/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "rank-tracker",
+      "path": "rank-tracker/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "recommendation-engine",
+      "path": "recommendation-engine/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "search",
+      "path": "search/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "search-strategy",
+      "path": "search-strategy/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "similarity-search-patterns",
+      "path": "similarity-search-patterns/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "site-crawler",
+      "path": "site-crawler/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "source-management",
+      "path": "source-management/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "tavily-best-practices",
+      "path": "tavily-best-practices/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "tavily-crawl",
+      "path": "tavily-crawl/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "tavily-extract",
+      "path": "tavily-extract/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "tavily-search",
+      "path": "tavily-search/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "vector-index-tuning",
+      "path": "vector-index-tuning/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "vertex-infra-expert",
+      "path": "vertex-infra-expert/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    },
+    {
+      "name": "web-search",
+      "path": "web-search/SKILL.md",
+      "installed": true,
+      "status": "installed"
+    }
+  ],
+  "wisdom_index": {
+    "W1": "dd1afd7420dda90a:b37bb381d0bb072a:3dd859261e5478d6",
+    "W2": "0a6fed2c01978bff:b37bb381d0bb072a:14b4c8a61d0443df",
+    "W3": "28f7fc5c4b8014c4:b37bb381d0bb072a:cd95bb54eb002c3d",
+    "W4": "2aba377fa97bde4d:b37bb381d0bb072a:2aba377fa97bde4d",
+    "W5": "2b46f8a0e155b444:b37bb381d0bb072a:65e2ed66fa53c191",
+    "W6": "2fce77937775e9b6:b37bb381d0bb072a:2fce77937775e9b6",
+    "W7": "335a59055f89de59:b37bb381d0bb072a:82409b692a5e4e58",
+    "W8": "484e71f386e0f3c1:b37bb381d0bb072a:484e71f386e0f3c1",
+    "W9": "48bd538ad6455178:b37bb381d0bb072a:48bd538ad6455178",
+    "W10": "4dd1e903ae91a372:b37bb381d0bb072a:5fb85e7c2844508c",
+    "W11": "4de5fdc70d4c4f14:b37bb381d0bb072a:4de5fdc70d4c4f14",
+    "W12": "50e7bf1535c8ffdc:b37bb381d0bb072a:6f8f9dc45e77fee4",
+    "W13": "5c0df188e137d279:b37bb381d0bb072a:320de0fb252cd63c",
+    "W14": "608c0eef0d24ddc7:b37bb381d0bb072a:608c0eef0d24ddc7",
+    "W15": "650c8caf55d32862:b37bb381d0bb072a:e3dfd3954ceb813b",
+    "W16": "6d0f8009556bcb05:b37bb381d0bb072a:6f200ce99fc874cc",
+    "W17": "71cc5407679e1954:b37bb381d0bb072a:15882ced317da024",
+    "W18": "8b15a1a0371b4760:b37bb381d0bb072a:8b15a1a0371b4760",
+    "W19": "8b5da80adf4d5b4e:b37bb381d0bb072a:607c8acf85dc7c5e",
+    "W20": "96ad85d378dd4131:b37bb381d0bb072a:a7132e77f185acbd",
+    "W21": "9bd7befd48ddf353:b37bb381d0bb072a:b37bb381d0bb072a",
+    "W22": "a0de004663f5c403:b37bb381d0bb072a:3cdd1e6c0e28233c",
+    "W23": "c9880995c6a6095e:b37bb381d0bb072a:c9880995c6a6095e",
+    "W24": "cdfff00b2b070fe5:b37bb381d0bb072a:f86c30ac459ffe84",
+    "W25": "cf006c2dcd37619f:b37bb381d0bb072a:3dd859261e5478d6",
+    "W26": "cf1db9e30e276044:b37bb381d0bb072a:85483b9ef1b53cc8",
+    "W27": "d5bf34c9f60cca2c:b37bb381d0bb072a:6416e9671d9e9213",
+    "W28": "e7066c8180ae3df7:b37bb381d0bb072a:5919810169f03c36",
+    "W29": "e8d8af3db73daf36:b37bb381d0bb072a:d3ca309634fa5a14",
+    "W30": "ec0d83e0fe6e8a4c:b37bb381d0bb072a:e756ef766a418984",
+    "W31": "eee907c70b8862aa:b37bb381d0bb072a:97cf6947100342e5",
+    "W32": "feae506db69b1397:b37bb381d0bb072a:b37bb381d0bb072a",
+    "W33": "f716c98a8946a929:1a4679788b7807ca:94a51597882ec256",
+    "W34": "8e4785e2b69626b2:96fc2942c10c8221:8e4785e2b69626b2",
+    "W35": "4acee474f162f0d7:e02cec472aaa0ff9:2652b9194dbce9df",
+    "W36": "fd977c97b77673bd:1a4679788b7807ca:6416e9671d9e9213",
+    "W37": "fd977c97b77673bd:35f4a039b33b22e9:15882ced317da024",
+    "W38": "399c8f3c68c8164a:a75a33f57f7dd35d:3dd859261e5478d6",
+    "W39": "5944955148f7e2a4:77bb9f3184811fdb:3cdd1e6c0e28233c",
+    "W40": "5944955148f7e2a4:c6e6465ed412ccda:3cdd1e6c0e28233c",
+    "W41": "69b23a6d70e49f65:0a4baff25786e3cc:3cdd1e6c0e28233c",
+    "W42": "85b7efac5adcf1ea:96d5ecbd6891f107:6d51e3b964a6f3d9",
+    "W43": "ec502bcb1ef7e6c5:f0e56fea70af84f0:f4e31fb67a8d17ee",
+    "W44": "308a01bbf954cea1:13affecf722883c0:308a01bbf954cea1",
+    "W45": "608c0eef0d24ddc7:d87e96738f600d8b:1bc900751dcba575",
+    "W46": "c9227b600fd3e266:50f2864875b144f5:c9227b600fd3e266",
+    "W47": "b73da0c9247d785f:836bfa128028fb98:b73da0c9247d785f",
+    "W48": "24eec56860743fe6:b8471604f3d267e8:d02ffeda021cb160",
+    "W49": "5710b01a8f593333:4ebebcf9193eb25c:85ab21a7ded1d120",
+    "W50": "85ab21a7ded1d120:77bb9f3184811fdb:77bb9f3184811fdb",
+    "W51": "e7d7140b2fc8ced7:77bb9f3184811fdb:85ab21a7ded1d120",
+    "W52": "6e67f869193cf281:940528ff447f5163:5e5f7f6516d4b3d0",
+    "W53": "2e83f4272836ffdc:c63c17c45362c6e9:2e83f4272836ffdc",
+    "W54": "66adb03b905547a5:cdd2efbd83f459d1:66adb03b905547a5",
+    "W55": "70618da499fd2e04:ec8790468ba07851:59f75095895f1bd0",
+    "W56": "9d90746ebb70526c:1a4679788b7807ca:9d90746ebb70526c",
+    "W57": "a162de10cfe67351:6b32a00945cdb977:e86cb5ec41a1caa4",
+    "W58": "01cf3666aca63bbf:1b51ec5243c6db5b:01cf3666aca63bbf",
+    "W59": "886c0786c1cf5dad:032bff848a079810:65a1f1d492a512b6",
+    "W60": "6cc2414373facc96:e3b6b995f113783c:10adeb59f4c330e2"
+  },
+  "served_wisdoms": [
+    {
+      "wisdom_id": "608c0eef0d24ddc7:b37bb381d0bb072a:608c0eef0d24ddc7",
+      "description": "hybrid-search-infrastructure-setup",
+      "combined_score": 0.7714800014847479,
+      "stage": "planning",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "dd1afd7420dda90a:b37bb381d0bb072a:3dd859261e5478d6",
+      "description": "search-result-rank-fusion",
+      "combined_score": 0.7742420968294184,
+      "stage": "planning",
+      "step_id": "step-1"
+    },
+    {
+      "wisdom_id": "f716c98a8946a929:1a4679788b7807ca:94a51597882ec256",
+      "description": "advanced-retrieval-and-reranking",
+      "combined_score": 0.7635009946015702,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "cf006c2dcd37619f:b37bb381d0bb072a:3dd859261e5478d6",
+      "description": "cross-encoder-reranking",
+      "combined_score": 0.7714800014847479,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "71cc5407679e1954:b37bb381d0bb072a:15882ced317da024",
+      "description": "Metadata filtering and hybrid search configuration",
+      "combined_score": 0.7714800014847479,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "8e4785e2b69626b2:96fc2942c10c8221:8e4785e2b69626b2",
+      "description": "Hybrid retrieval and reranking optimization",
+      "combined_score": 0.7257906325155892,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "fd977c97b77673bd:1a4679788b7807ca:6416e9671d9e9213",
+      "description": "Implementation of Advanced RAG and Vector Search",
+      "combined_score": 0.7156421816660733,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "399c8f3c68c8164a:a75a33f57f7dd35d:3dd859261e5478d6",
+      "description": "Cross-encoder reranking",
+      "combined_score": 0.7100648227184204,
+      "stage": "implementation",
+      "step_id": "step-2"
+    },
+    {
+      "wisdom_id": "69b23a6d70e49f65:0a4baff25786e3cc:3cdd1e6c0e28233c",
+      "description": "Multi-Source Parallel Execution and Ranking",
+      "combined_score": 0.7007396683826679,
+      "stage": "implementation",
+      "step_id": "step-2"
+    }
+  ],
+  "wisdoms": [
+    {
+      "wisdom_id": "dd1afd7420dda90a:b37bb381d0bb072a:3dd859261e5478d6",
+      "name": "search-result-rank-fusion",
+      "score": 0.7742,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "0a6fed2c01978bff:b37bb381d0bb072a:14b4c8a61d0443df",
+      "name": "Azure AI Search Implementation",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "28f7fc5c4b8014c4:b37bb381d0bb072a:cd95bb54eb002c3d",
+      "name": "Vector index architecture selection",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "2aba377fa97bde4d:b37bb381d0bb072a:2aba377fa97bde4d",
+      "name": "Embedding Model Selection",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "2b46f8a0e155b444:b37bb381d0bb072a:65e2ed66fa53c191",
+      "name": "Text Chunking and Preprocessing",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "2fce77937775e9b6:b37bb381d0bb072a:2fce77937775e9b6",
+      "name": "Vector store connectivity and ingestion validation",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "335a59055f89de59:b37bb381d0bb072a:82409b692a5e4e58",
+      "name": "Mistral AI text embedding generation",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "484e71f386e0f3c1:b37bb381d0bb072a:484e71f386e0f3c1",
+      "name": "RAG chunking strategy selection",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "48bd538ad6455178:b37bb381d0bb072a:48bd538ad6455178",
+      "name": "Azure AI Search Index Definition with Vector and Semantic Configurations",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "4dd1e903ae91a372:b37bb381d0bb072a:5fb85e7c2844508c",
+      "name": "Cloudflare Vectorize Index Configuration",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "4de5fdc70d4c4f14:b37bb381d0bb072a:4de5fdc70d4c4f14",
+      "name": "Brave Web Search parameter configuration",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "50e7bf1535c8ffdc:b37bb381d0bb072a:6f8f9dc45e77fee4",
+      "name": "Evaluate Perplexity citation authority and quality",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5c0df188e137d279:b37bb381d0bb072a:320de0fb252cd63c",
+      "name": "RAG ingestion and semantic chunking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "608c0eef0d24ddc7:b37bb381d0bb072a:608c0eef0d24ddc7",
+      "name": "hybrid-search-infrastructure-setup",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "650c8caf55d32862:b37bb381d0bb072a:e3dfd3954ceb813b",
+      "name": "Automated document ingestion and splitting",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "6d0f8009556bcb05:b37bb381d0bb072a:6f200ce99fc874cc",
+      "name": "Exa Semantic Search Execution",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "71cc5407679e1954:b37bb381d0bb072a:15882ced317da024",
+      "name": "Metadata filtering and hybrid search configuration",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "8b15a1a0371b4760:b37bb381d0bb072a:8b15a1a0371b4760",
+      "name": "LangChain4J vector store initialization",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "8b5da80adf4d5b4e:b37bb381d0bb072a:607c8acf85dc7c5e",
+      "name": "Query-Focused Content Reranking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "96ad85d378dd4131:b37bb381d0bb072a:a7132e77f185acbd",
+      "name": "Exa domain and freshness filtering",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "9bd7befd48ddf353:b37bb381d0bb072a:b37bb381d0bb072a",
+      "name": "Vector similarity metric selection",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "a0de004663f5c403:b37bb381d0bb072a:3cdd1e6c0e28233c",
+      "name": "Multi-modal Azure AI Search execution",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "c9880995c6a6095e:b37bb381d0bb072a:c9880995c6a6095e",
+      "name": "Vertex AI Vector Search and Encryption Setup",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "cdfff00b2b070fe5:b37bb381d0bb072a:f86c30ac459ffe84",
+      "name": "Semantic document chunking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "cf006c2dcd37619f:b37bb381d0bb072a:3dd859261e5478d6",
+      "name": "cross-encoder-reranking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "cf1db9e30e276044:b37bb381d0bb072a:85483b9ef1b53cc8",
+      "name": "Semantic document chunking for LLM context",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "d5bf34c9f60cca2c:b37bb381d0bb072a:6416e9671d9e9213",
+      "name": "Hybrid Search and Reranking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "e7066c8180ae3df7:b37bb381d0bb072a:5919810169f03c36",
+      "name": "Brave Search Goggles custom ranking",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "e8d8af3db73daf36:b37bb381d0bb072a:d3ca309634fa5a14",
+      "name": "Contextual compression and relevance thresholding",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ec0d83e0fe6e8a4c:b37bb381d0bb072a:e756ef766a418984",
+      "name": "Semantic crawl optimization for LLM context",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "eee907c70b8862aa:b37bb381d0bb072a:97cf6947100342e5",
+      "name": "Exa Core Workflow B Query Configuration",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "feae506db69b1397:b37bb381d0bb072a:b37bb381d0bb072a",
+      "name": "Semantic Comparison with Cosine Similarity",
+      "score": 0.7715,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "f716c98a8946a929:1a4679788b7807ca:94a51597882ec256",
+      "name": "advanced-retrieval-and-reranking",
+      "score": 0.7635,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "8e4785e2b69626b2:96fc2942c10c8221:8e4785e2b69626b2",
+      "name": "Hybrid retrieval and reranking optimization",
+      "score": 0.7258,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "4acee474f162f0d7:e02cec472aaa0ff9:2652b9194dbce9df",
+      "name": "recommendation-evaluation-and-reranking",
+      "score": 0.7214,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "fd977c97b77673bd:1a4679788b7807ca:6416e9671d9e9213",
+      "name": "Implementation of Advanced RAG and Vector Search",
+      "score": 0.7156,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "fd977c97b77673bd:35f4a039b33b22e9:15882ced317da024",
+      "name": "Vector store CRUD and query implementation",
+      "score": 0.7156,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "399c8f3c68c8164a:a75a33f57f7dd35d:3dd859261e5478d6",
+      "name": "Cross-encoder reranking",
+      "score": 0.7101,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5944955148f7e2a4:77bb9f3184811fdb:3cdd1e6c0e28233c",
+      "name": "Tavily Web Search Execution",
+      "score": 0.7007,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5944955148f7e2a4:c6e6465ed412ccda:3cdd1e6c0e28233c",
+      "name": "LLM-Optimized Web Searching with Tavily",
+      "score": 0.7007,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "69b23a6d70e49f65:0a4baff25786e3cc:3cdd1e6c0e28233c",
+      "name": "Multi-Source Parallel Execution and Ranking",
+      "score": 0.7007,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "85b7efac5adcf1ea:96d5ecbd6891f107:6d51e3b964a6f3d9",
+      "name": "Query-Type Source Prioritization",
+      "score": 0.6938,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "ec502bcb1ef7e6c5:f0e56fea70af84f0:f4e31fb67a8d17ee",
+      "name": "CTR and Quality Alignment Verification",
+      "score": 0.6901,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "308a01bbf954cea1:13affecf722883c0:308a01bbf954cea1",
+      "name": "Embedding Quality Evaluation",
+      "score": 0.6821,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "608c0eef0d24ddc7:d87e96738f600d8b:1bc900751dcba575",
+      "name": "vector-database-indexing-and-management",
+      "score": 0.6816,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "c9227b600fd3e266:50f2864875b144f5:c9227b600fd3e266",
+      "name": "Ranking delta and trend analysis",
+      "score": 0.6774,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "b73da0c9247d785f:836bfa128028fb98:b73da0c9247d785f",
+      "name": "Exa Neural Query Optimization",
+      "score": 0.6771,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "24eec56860743fe6:b8471604f3d267e8:d02ffeda021cb160",
+      "name": "Weighted quality synthesis and reporting",
+      "score": 0.6687,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "5710b01a8f593333:4ebebcf9193eb25c:85ab21a7ded1d120",
+      "name": "Vector-Based RAG Implementation",
+      "score": 0.6686,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "85ab21a7ded1d120:77bb9f3184811fdb:77bb9f3184811fdb",
+      "name": "Contextual Retrieval and RAG Generation",
+      "score": 0.6686,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "e7d7140b2fc8ced7:77bb9f3184811fdb:85ab21a7ded1d120",
+      "name": "Cloudflare Vectorize RAG Implementation",
+      "score": 0.6686,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "6e67f869193cf281:940528ff447f5163:5e5f7f6516d4b3d0",
+      "name": "Gemini Task-Specific Embedding Generation",
+      "score": 0.6665,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "2e83f4272836ffdc:c63c17c45362c6e9:2e83f4272836ffdc",
+      "name": "Algolia Faceted Navigation Implementation",
+      "score": 0.6646,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "66adb03b905547a5:cdd2efbd83f459d1:66adb03b905547a5",
+      "name": "Multi-Agent Result Evaluation and Ranking",
+      "score": 0.6634,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "70618da499fd2e04:ec8790468ba07851:59f75095895f1bd0",
+      "name": "LangChain4j RAG Ingestion Validation",
+      "score": 0.6622,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "9d90746ebb70526c:1a4679788b7807ca:9d90746ebb70526c",
+      "name": "Mistral AI semantic search and RAG orchestration",
+      "score": 0.6615,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "a162de10cfe67351:6b32a00945cdb977:e86cb5ec41a1caa4",
+      "name": "Monitoring and Auditing AI Visibility",
+      "score": 0.6613,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "01cf3666aca63bbf:1b51ec5243c6db5b:01cf3666aca63bbf",
+      "name": "HNSW parameter benchmarking and tuning",
+      "score": 0.6612,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "886c0786c1cf5dad:032bff848a079810:65a1f1d492a512b6",
+      "name": "Algolia Index Configuration and Ranking Tuning",
+      "score": 0.6605,
+      "skill_ref": ""
+    },
+    {
+      "wisdom_id": "6cc2414373facc96:e3b6b995f113783c:10adeb59f4c330e2",
+      "name": "Multi-stage Content Discovery and Similarity Pipeline",
+      "score": 0.66,
+      "skill_ref": ""
+    }
+  ],
+  "usage": {
+    "token_count": 13264,
+    "cost_usd": 0.011849
+  }
+}

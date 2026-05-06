@@ -1,0 +1,119 @@
+{
+  "case_id": "0020",
+  "case_input": {
+    "query": "hard exclude prefixes and how to opt back in",
+    "category": "source_boost",
+    "difficulty": "hard"
+  },
+  "expected": [
+    "concepts/search-hard-excludes"
+  ],
+  "actual": "wintermute/chat/chat-2025-02-10",
+  "actual_top5": [
+    "wintermute/chat/chat-2025-02-10",
+    "concepts/search-hard-excludes",
+    "concepts/search-hard-excludes"
+  ],
+  "correct": false,
+  "total_latency_ms": 9860.683513999975,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 790,
+        "output": 57
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 275,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 15.110677000018768,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 115.56896700002835,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant slug `concepts/search-hard-excludes` appears in positions 2-3, but the bulk chat slug `wintermute/chat/chat-2025-02-10` ranks above it at position 1, so D1 is 0.5 and D2 is 0.",
+  "bridge_error": null
+}

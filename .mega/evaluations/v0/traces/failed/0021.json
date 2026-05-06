@@ -1,0 +1,119 @@
+{
+  "case_id": "0021",
+  "case_input": {
+    "query": "RRF fusion formula and backlink boost coefficient",
+    "category": "source_boost",
+    "difficulty": "hard"
+  },
+  "expected": [
+    "concepts/rrf-fusion"
+  ],
+  "actual": "wintermute/chat/chat-2025-01-08",
+  "actual_top5": [
+    "wintermute/chat/chat-2025-01-08",
+    "concepts/rrf-fusion",
+    "concepts/rrf-fusion"
+  ],
+  "correct": false,
+  "total_latency_ms": 9685.43127099998,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 790,
+        "output": 62
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 267,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 15.69300599998678,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 92.0772649999999,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant slug `concepts/rrf-fusion` appears in positions 2-3 (top-3), but the bulk chat slug `wintermute/chat/chat-2025-01-08` ranks above it at position 1, satisfying the 0.5 condition for D1 and failing D2.",
+  "bridge_error": null
+}

@@ -1,0 +1,32 @@
+{
+  "axis_bests": {
+    "latency": {
+      "iteration": 0,
+      "value": 143.00025858000393
+    },
+    "token_usage": {
+      "iteration": 0,
+      "value": 52028
+    },
+    "accuracy": {
+      "iteration": 0,
+      "value": 0.4
+    },
+    "qualitative_score": {
+      "iteration": 0,
+      "value": 0.51
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "commits": [],
+      "axes": {
+        "latency": 143.00025858000393,
+        "token_usage": 52028,
+        "accuracy": 0.4,
+        "qualitative_score": 0.51
+      }
+    }
+  ]
+}

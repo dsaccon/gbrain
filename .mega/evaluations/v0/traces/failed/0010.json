@@ -1,0 +1,118 @@
+{
+  "case_id": "0010",
+  "case_input": {
+    "query": "what is the trust boundary remote vs local CLI",
+    "category": "compiled_truth",
+    "difficulty": "easy"
+  },
+  "expected": [
+    "concepts/trust-boundary-remote-local"
+  ],
+  "actual": "wintermute/chat/session-2025-02-26-j",
+  "actual_top5": [
+    "wintermute/chat/session-2025-02-26-j",
+    "concepts/trust-boundary-remote-local"
+  ],
+  "correct": false,
+  "total_latency_ms": 9328.669058,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 789,
+        "output": 59
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 109,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 16.244633000009344,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 88.02180899999803,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": 1
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "The relevant concept slug appears in position 2 (top-3), but a bulk chat slug ranks above it at position 1, triggering the 0.5 penalty for D1 and 0 for D2.",
+  "bridge_error": null
+}

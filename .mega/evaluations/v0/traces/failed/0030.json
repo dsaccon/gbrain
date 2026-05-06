@@ -1,0 +1,122 @@
+{
+  "case_id": "0030",
+  "case_input": {
+    "query": "how does the skill routing table decide which skill to invoke",
+    "category": "synonym_recall",
+    "difficulty": "medium"
+  },
+  "expected": [
+    "writing/resolver-routing-design",
+    "concepts/skill-routing-table"
+  ],
+  "actual": "wintermute/chat/session-2025-01-28-x",
+  "actual_top5": [
+    "wintermute/chat/session-2025-01-28-x",
+    "concepts/skill-routing-table",
+    "writing/resolver-routing-design",
+    "writing/resolver-routing-design",
+    "concepts/skill-routing-table"
+  ],
+  "correct": false,
+  "total_latency_ms": 9627.01423900004,
+  "node_traces": [
+    {
+      "node": "query_expansion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 791,
+        "output": 63
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_query",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "sanitize_expansion_output",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "embed_query_variants",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 173,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "search_keyword",
+      "input": {},
+      "output": {},
+      "latency_ms": 14.708921000012197,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "search_vector",
+      "input": {},
+      "output": {},
+      "latency_ms": 114.3564469999983,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "node": "rrf_fusion",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    },
+    {
+      "node": "dedup_results",
+      "input": {},
+      "output": {},
+      "latency_ms": 0.0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "note": "ESM-sealed; not externally observable"
+    }
+  ],
+  "scores": {
+    "qualitative_score": 0.25,
+    "D1": 0.5,
+    "D2": 0.0,
+    "compiled_truth_top1": null
+  },
+  "sanity_checks": {
+    "hard_exclude_per_case": 1,
+    "score_monotonic": 1
+  },
+  "judge_reasoning": "Both relevant slugs appear in positions 2-3, but the bulk chat slug ranks #1 above all curated pages, triggering D1=0.5 and D2=0.",
+  "bridge_error": null
+}

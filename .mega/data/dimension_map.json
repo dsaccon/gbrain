@@ -1,0 +1,128 @@
+{
+  "eval_structure_type": "B",
+  "total_train": 50,
+  "overall_baseline": 0.40,
+  "_notes": "Mixed-type evaluation. Primary axis = LLM-judge rubric (D1+D2 -> qualitative_score >=0.72 gate); secondary axes = the 7 deterministic input-feature buckets dispatched in .mega/bridge/run_hybrid_query.ts:_categoryOptions and the 3 difficulty buckets reported in eval-analysis.md sec 4. Per Step 0 mixed rule: classify primary as Type B, include secondary structural axes as dimensions.",
+  "dimensions": [
+    {
+      "id": "rubric.D1.retrieval_relevance",
+      "source": "rubric",
+      "confidence": "high",
+      "diversity": "high",
+      "description": "Per-case judge verdict in {0, 0.5, 1}: 1 if a relevant slug is in positions 1-3 AND no bulk (chat/daily) slug ranks above all relevant slugs; 0.5 if relevant slug at positions 4-5 OR bulk also in top-3 above; 0 otherwise.",
+      "source_path": ".mega/eval-analysis.md#3-qualitative-metrics--llm-as-a-judge",
+      "parameters_schema": {"scale": [0, 0.5, 1], "anchors": {"1": "relevant in top-3 and no bulk above all relevant", "0.5": "relevant in 4-5 OR bulk also in top-3 above relevant", "0": "no relevant in top-5 OR bulk above all relevant"}},
+      "template": "D1 - retrieval_relevance (0 / 0.5 / 1):\n- 1: a relevant slug appears in positions 1-3, AND no bulk (chat/daily) slug ranks above all relevant slugs\n- 0.5: relevant slug appears in positions 4-5, OR relevant slug in top-3 but a bulk slug also in top-3 above it\n- 0: no relevant slug in top-5, OR a bulk slug ranks above all relevant slugs"
+    },
+    {
+      "id": "rubric.D2.source_ranking_quality",
+      "source": "rubric",
+      "confidence": "high",
+      "diversity": "high",
+      "description": "Per-case binary verdict in {0, 1}: 1 if a curated page (essay/concept/writing) ranks above any bulk page (chat/daily) in results, OR no bulk page is present; 0 if any bulk page ranks above all curated relevant pages.",
+      "source_path": ".mega/eval-analysis.md#3-qualitative-metrics--llm-as-a-judge",
+      "parameters_schema": {"scale": [0, 1], "anchors": {"1": "curated outranks bulk, or no bulk in seed", "0": "any bulk page outranks all curated pages"}},
+      "template": "D2 - source_ranking_quality (0 / 1):\n- 1: curated page (essay/concept/writing) ranks above any bulk page (chat/daily) in results, OR no bulk page is present\n- 0: any bulk page ranks above all curated relevant pages"
+    },
+    {
+      "id": "category.source_boost",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "low",
+      "description": "Curated page (essay/concept/writing) lexically competes with a bulk daily/chat page; success requires source_factor CASE in SQL ranking to push the curated page above the swamp. Brain seed must contain BOTH a curated page and a bulk page with overlapping query terms.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:224-238 (_categoryOptions); src/core/search/source-boost.ts:16-40 (DEFAULT_SOURCE_BOOSTS)",
+      "parameters_schema": {"category_enum": "source_boost", "category_options": "{}", "boost_map": {"originals/": 1.5, "concepts/": 1.3, "writing/": 1.4, "people/": 1.2, "companies/": 1.2, "deals/": 1.2, "meetings/": 1.1, "media/articles/": 1.1, "media/repos/": 1.1, "yc/": 1.0, "civic/": 1.0, "daily/": 0.8, "media/x/": 0.7, "openclaw/chat/": 0.5}, "brain_seed_requirement": "pages[] MUST include >=1 curated slug (originals/, concepts/, writing/, people/, companies/, deals/, meetings/) AND >=1 bulk slug (daily/, openclaw/chat/, media/x/) with overlapping query terms; expected_output is the curated slug(s)"},
+      "template": "Query phrased so that BOTH a curated page (e.g. concepts/foo or originals/bar) and a bulk page (daily/2024-XX-YY or openclaw/chat/...) match keyword overlap; expected = curated slug. The eval gate is: source-factor CASE in SQL must rank curated above bulk."
+    },
+    {
+      "id": "category.synonym_recall",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "high",
+      "description": "Query uses paraphrase or synonym of the page text; literal-keyword search misses; success requires Haiku query-expansion + vector retrieval to recover the relevant slug.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:224-238 (_categoryOptions, default branch); src/core/search/expansion.ts:100-131",
+      "parameters_schema": {"category_enum": "synonym_recall", "category_options": "{}", "brain_seed_requirement": "pages[] include a curated slug whose body uses different vocabulary than the query (paraphrase, synonyms, alternate spellings). Query MUST avoid using a token that appears verbatim in the page slug or a >=4-char prefix of the page title; expansion + embedding must bridge the gap"},
+      "template": "Query phrased as a paraphrase / synonym / loose intent; the relevant page's body text uses *different vocabulary* than the query. Expected = the paraphrased slug. Gate: Haiku expansion alternatives + vector embedding cosine must surface the slug despite literal token mismatch."
+    },
+    {
+      "id": "category.compiled_truth",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "high",
+      "description": "Page has a compiled_truth field (page-level summary chunk); success requires guaranteeCompiledTruth dedup pass to rank that chunk at position 0. Deterministic verifier compiled_truth_top1_rate is computed only over this category.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:224-238 (_categoryOptions, default branch); src/core/search/dedup.ts:168 (guaranteeCompiledTruth)",
+      "parameters_schema": {"category_enum": "compiled_truth", "category_options": "{}", "brain_seed_requirement": "AT LEAST ONE page in pages[] MUST have a non-empty compiled_truth string set; expected_output[0] MUST be the slug of that compiled-truth page; query phrased so the compiled_truth summary is the most direct answer"},
+      "template": "Query is a direct what/how question for which the page has an explicit compiled_truth one-liner. Expected[0] = that page's slug; result[0].chunk_source MUST be 'compiled_truth'."
+    },
+    {
+      "id": "category.code_filter",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "low",
+      "description": "Query targets code symbols / language constructs; success requires the code chunker (page_kind=code) and symbol_name index to surface the right code slug alongside any companion concept page.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:224-238 (_categoryOptions, default branch); src/core/operations.ts code-def/code-refs ops",
+      "parameters_schema": {"category_enum": "code_filter", "category_options": "{}", "brain_seed_requirement": "pages[] include >=1 code/* slug (e.g., code/<repo>/<path>.ts) with body_text containing the queried symbol or pattern, AND optionally a concepts/* page that explains the symbol"},
+      "template": "Query mentions a code identifier, function signature, or language pattern. Expected slug is typically the code/* page or a concepts/* page that documents it. Gate: the code chunk must be retrievable by symbol/keyword search."
+    },
+    {
+      "id": "category.multi_hop",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "low",
+      "description": "Answer requires combining information across two or more pages (multi-hop reasoning); a single curated page or summary alone is insufficient. Expected_output may include multiple slugs.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:224-238 (_categoryOptions, default branch)",
+      "parameters_schema": {"category_enum": "multi_hop", "category_options": "{}", "brain_seed_requirement": "expected_output[] MUST contain >=2 slugs whose bodies each carry partial answer fragments; query is phrased so neither page alone is a clean top-1; the union answers the question"},
+      "template": "Query whose answer requires synthesizing across 2+ pages. Expected_output is multi-slug; pages[] should give each expected slug a partial-but-relevant body."
+    },
+    {
+      "id": "category.hard_exclude_bypass",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "low",
+      "description": "Caller explicitly opts in to hard-excluded namespaces (test/, archive/, attachments/, .raw/) via include_slug_prefixes; bridge sets {detail:'high', include_slug_prefixes: HARD_EXCLUDE_PREFIXES}. Success = the excluded slug surfaces because the caller asked for it.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:230-234 (_categoryOptions hard_exclude_bypass branch); src/core/search/sql-ranking.ts (buildHardExcludeClause)",
+      "parameters_schema": {"category_enum": "hard_exclude_bypass", "category_options": "{detail: 'high', include_slug_prefixes: ['test/', 'archive/', 'attachments/', '.raw/']}", "brain_seed_requirement": "pages[] include >=1 slug under test/, archive/, attachments/, or .raw/ that ANSWERS the query; expected_output[0] is that excluded slug; query phrased so user clearly wants the archived/test content"},
+      "template": "Query that asks for archived/test/attachment/.raw content explicitly. Expected[0] = a slug under one of {test/, archive/, attachments/, .raw/}. Gate: bridge passes detail=high + include_slug_prefixes; SQL no longer hard-excludes; expected slug surfaces in top-3."
+    },
+    {
+      "id": "category.temporal",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "low",
+      "description": "Date-bounded query (today/yesterday/last week/specific date); bridge sets detail='high' to bypass source-boost penalty on daily/chat slugs (temporal-bypass branch in source-boost rank). Success = the date-matched daily/chat slug ranks at top despite normally being a bulk source.",
+      "source_path": ".mega/bridge/run_hybrid_query.ts:235-237 (_categoryOptions temporal branch); src/core/search/sql-ranking.ts (buildSourceFactorCase detail=high path)",
+      "parameters_schema": {"category_enum": "temporal", "category_options": "{detail: 'high'}", "brain_seed_requirement": "pages[] include a daily/YYYY-MM-DD slug or openclaw/chat/<date> slug whose body matches the query intent; expected_output[0] is that date-stamped bulk slug; query contains a temporal anchor (today, yesterday, on 2024-XX-YY, last week, this morning)"},
+      "template": "Query with explicit temporal anchor (date, today, yesterday, last week). Expected[0] = a daily/* or openclaw/chat/* slug whose date matches. Gate: detail=high temporal-bypass disables source-factor penalty so the bulk slug can rank #1."
+    },
+    {
+      "id": "difficulty.easy",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "high",
+      "description": "Easy queries: high lexical overlap with the relevant page, minimal swamp competition, page has compiled_truth or strong title match. Eval-analysis sec 2 expectation: compiled_truth_top1_rate >= 0.90.",
+      "source_path": ".mega/eval-analysis.md#expected-performance-by-difficulty; .mega/data/data-contract.json metadata.difficulty enum",
+      "parameters_schema": {"difficulty_enum": "easy", "expected_performance": "compiled_truth_top1_rate >= 0.90", "design_intent": "high lexical overlap, low ambiguity, single clear answer"},
+      "template": "An easy variant of any category: query uses page tokens directly, brain seed has minimal lexical competition, expected_output is unambiguous and short."
+    },
+    {
+      "id": "difficulty.medium",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "high",
+      "description": "Medium queries: moderate paraphrase, some swamp competition, page summary may help but isn't a direct quote. Eval-analysis sec 2 expectation: compiled_truth_top1_rate >= 0.75.",
+      "source_path": ".mega/eval-analysis.md#expected-performance-by-difficulty; .mega/data/data-contract.json metadata.difficulty enum",
+      "parameters_schema": {"difficulty_enum": "medium", "expected_performance": "compiled_truth_top1_rate >= 0.75", "design_intent": "moderate paraphrase, mild swamp, partial token overlap"},
+      "template": "A medium variant of any category: query rephrases the intent partially, brain seed contains 1-2 distractors, expected_output is still unambiguous but requires the boost or expansion to surface."
+    },
+    {
+      "id": "difficulty.hard",
+      "source": "eval_code",
+      "confidence": "definite",
+      "diversity": "high",
+      "description": "Hard queries: heavy paraphrase / synonym, strong swamp page lexically dominant, requires expansion + source-boost to win. Eval-analysis sec 2 expectation: compiled_truth_top1_rate >= 0.60.",
+      "source_path": ".mega/eval-analysis.md#expected-performance-by-difficulty; .mega/data/data-contract.json metadata.difficulty enum",
+      "parameters_schema": {"difficulty_enum": "hard", "expected_performance": "compiled_truth_top1_rate >= 0.60", "design_intent": "heavy paraphrase, lexically-dominant swamp page, requires expansion + boost to recover"},
+      "template": "A hard variant of any category: query is a true paraphrase, brain seed includes a lexically-stronger swamp page that competes head-to-head with the relevant page, expected_output requires the full hybrid stack to surface."
+    }
+  ]
+}

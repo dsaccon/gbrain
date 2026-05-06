@@ -1,0 +1,59 @@
+{
+  "eval_structure_type": "B",
+  "total_dimensions": 10,
+  "covered": 7,
+  "gaps": [],
+  "workflow_problems": [
+    {
+      "id": "category.compiled_truth",
+      "train_count": 10,
+      "diversity": "high",
+      "baseline_pass_rate": 0.3,
+      "reason": "Sufficient data, poor performance \u2014 workflow problem"
+    },
+    {
+      "id": "difficulty.easy",
+      "train_count": 16,
+      "diversity": "high",
+      "baseline_pass_rate": 0.3125,
+      "reason": "Sufficient data, poor performance \u2014 workflow problem"
+    },
+    {
+      "id": "difficulty.medium",
+      "train_count": 13,
+      "diversity": "high",
+      "baseline_pass_rate": 0.1538,
+      "reason": "Sufficient data, poor performance \u2014 workflow problem"
+    }
+  ],
+  "synthesis_guide": [],
+  "augmentation_suppressed": {
+    "reason": "workflow_dominance",
+    "wp_count": 3,
+    "gap_count": 1
+  },
+  "merged_duplicates": [
+    {
+      "kept": "rubric.D1.retrieval_relevance",
+      "dropped": [
+        "rubric.D2.source_ranking_quality"
+      ],
+      "key": {
+        "train_count": 50,
+        "evaluated_count": 50,
+        "dim_baseline": 0.4
+      }
+    },
+    {
+      "kept": "category.code_filter",
+      "dropped": [
+        "category.multi_hop"
+      ],
+      "key": {
+        "train_count": 3,
+        "evaluated_count": 3,
+        "dim_baseline": 1.0
+      }
+    }
+  ]
+}

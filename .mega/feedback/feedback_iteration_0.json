@@ -1,0 +1,65 @@
+{
+  "iteration": 0,
+  "timestamp": "2026-05-06T04:41:51Z",
+  "performance": {
+    "train_accuracy": 0.4,
+    "val_accuracy": 0.36666666666666664,
+    "train_delta": 0.0,
+    "val_delta": 0.0,
+    "delta_vs_best": {
+      "train": 0.0,
+      "val": 0.0
+    },
+    "delta_vs_v0": {
+      "train": 0.0,
+      "val": 0.0
+    },
+    "overfitting_risk": "LOW",
+    "epoch": 0,
+    "epoch_seed": 0,
+    "is_epoch_boundary": false
+  },
+  "strategy": [
+    "Baseline measurement of gbrain hybrid_query workflow.",
+    "29/30 train failures share one root cause (D2=0.00): bulk chat/daily pages outrank curated essay/concept pages by one position.",
+    "Optimization runway: 0.40 \u2192 ~0.92 by tuning DEFAULT_SOURCE_BOOSTS magnitude (curated UP, not bulk DOWN, to preserve fragile successes)."
+  ],
+  "cross_axis_reviewed": {
+    "iteration": null,
+    "degraded_axis": null,
+    "decision": "skip",
+    "reason": "iteration < 2"
+  },
+  "prioritized_fixes": [],
+  "cost": {
+    "model": "text-embedding-3-large",
+    "total_input_tokens": 48954,
+    "total_output_tokens": 3074,
+    "total_tokens": 52028,
+    "cost_usd": 0.05612338,
+    "delta_vs_best": {
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    "delta_vs_v0": {
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "latency": {
+    "total_avg_ms": 143.00025858000393,
+    "per_node": {
+      "query_expansion": 0.0,
+      "sanitize_query": 0.0,
+      "sanitize_expansion_output": 0.0,
+      "embed_query_variants": 0.0,
+      "search_keyword": 15.619522759999928,
+      "search_vector": 127.380735820004,
+      "rrf_fusion": 0.0,
+      "dedup_results": 0.0
+    },
+    "delta_vs_prev": 0.0,
+    "delta_vs_best": 0.0,
+    "delta_vs_v0": 0.0
+  }
+}
