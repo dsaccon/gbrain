@@ -252,8 +252,11 @@ function _categoryOptions(category: string): { detail?: 'low' | 'medium' | 'high
   // contract describes.
   if (category === 'hard_exclude_bypass') {
     // Tells the workflow: caller wants archived/test pages too. Mirrors the
-    // documented `query --include test/ archive/` opt-in path.
-    return { detail: 'high', include_slug_prefixes: HARD_EXCLUDE_PREFIXES };
+    // documented `query --include test/ archive/` opt-in path. We do NOT set
+    // detail='high' here — the include-prefixes mechanism is independent of
+    // the temporal-bypass and the rerank should still fire so the curated
+    // page (when present in seeds) can win over swamp distractors.
+    return { include_slug_prefixes: HARD_EXCLUDE_PREFIXES };
   }
   if (category === 'temporal') {
     return { detail: 'high' };
